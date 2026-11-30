@@ -823,6 +823,18 @@
     .g-item, .g-item img, .lb-fig img { transition: none; animation: none !important; }
   }
 
+  /* ===== TikTok: kartu video vertikal ===== */
+  .tt-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 auto 20px; max-width: 560px; text-decoration: none; }
+  .tt-tile { position: relative; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #0F3B66; display: block; isolation: isolate; }
+  .tt-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(.2,.8,.2,1); z-index: -1; }
+  .tt-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,28,52,0) 45%, rgba(8,28,52,.78)); }
+  .tt-tiles:hover .tt-tile img { transform: scale(1.06); }
+  .tt-play { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.92); display: grid; place-items: center; z-index: 1; box-shadow: 0 2px 8px rgba(8,28,52,.35); }
+  .tt-play svg { width: 12px; height: 12px; margin-left: 2px; fill: #0F3B66; }
+  .tt-cap { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 1; color: #fff; font-size: 13px; font-weight: 600; line-height: 1.25; text-align: left; }
+  .tt-cap small { display: block; font-weight: 500; font-size: 11px; opacity: .85; margin-top: 2px; }
+  @media (max-width: 420px) { .tt-cap { font-size: 12px; } .tt-cap small { display: none; } .tt-play { width: 26px; height: 26px; top: 8px; right: 8px; } }
+
   /* ===== Galeri yang bisa digeser ===== */
   #gallery .wrap { position: relative; }
   .g-nav { display: flex; gap: 8px; justify-content: flex-end; margin: -6px 0 6px; }
@@ -1082,6 +1094,11 @@
           <p class="eyebrow">Watch Us on TikTok</p>
           <p class="ig-handle">@kopisenjateduh</p>
           <p style="color:var(--muted);margin-bottom:18px">Video proses seduh, latte art, dan keseruan sore di kedai.</p>
+          <a class="tt-tiles" data-track="tiktok" href="https://www.tiktok.com/@kopisenjateduh" target="_blank" rel="noopener" aria-label="Lihat video di TikTok @kopisenjateduh">
+            <span class="tt-tile"><img src="img/gallery/g2.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="tt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg></span><span class="tt-cap">Seduh V60<small>Pour over</small></span></span>
+            <span class="tt-tile"><img src="img/gallery/g5.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="tt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg></span><span class="tt-cap">Latte art sore<small>Proses tuang</small></span></span>
+            <span class="tt-tile"><img src="img/gallery/g8.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="tt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg></span><span class="tt-cap">Weekend vibes<small>Suasana kedai</small></span></span>
+          </a>
           <a class="btn btn-ghost btn-block" data-track="tiktok" href="https://www.tiktok.com/@kopisenjateduh" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3v11.5a4.5 4.5 0 1 1-4.5-4.5"/><path d="M15 3c.4 2.6 2.2 4.4 5 4.6"/></svg>
             Buka TikTok
