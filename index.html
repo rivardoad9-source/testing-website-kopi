@@ -827,6 +827,38 @@
     .g-item, .g-item img, .lb-fig img { transition: none; animation: none !important; }
   }
 
+  /* ===== Kartu menu bergilir ===== */
+  .deck { margin: 0 0 22px; }
+  .deck-stage { position: relative; width: 100%; max-width: 560px; margin: 34px auto 0; aspect-ratio: 4 / 3.2; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+  .dcard { position: absolute; inset: 0; display: block; width: 100%; padding: 0; border: 0; border-radius: 22px; overflow: hidden; background: #0F3B66; text-align: left; color: #fff; font: inherit; cursor: pointer; box-shadow: 0 16px 34px rgba(15,59,102,.24); transform-origin: 50% 100%; transition: transform .65s cubic-bezier(.2,.8,.2,1), opacity .5s ease, filter .5s ease; will-change: transform; }
+  .dcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .dcard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,28,52,0) 38%, rgba(8,28,52,.82)); }
+  .dcard[data-pos="0"] { transform: none; opacity: 1; z-index: 5; }
+  .dcard[data-pos="1"] { transform: translateY(-11%) scale(.94) rotate(1.6deg); opacity: 1; z-index: 4; filter: brightness(.9); }
+  .dcard[data-pos="2"] { transform: translateY(-22%) scale(.88) rotate(-2deg); opacity: .9; z-index: 3; filter: brightness(.8); }
+  .dcard[data-pos="out"] { transform: translateX(-118%) rotate(-12deg); opacity: 0; z-index: 6; }
+  .dcard[data-pos="hide"] { transform: translateY(-26%) scale(.84); opacity: 0; z-index: 1; }
+  .dcard.dragging { transition: none; }
+  .dc-tag, .dc-badge { position: absolute; top: 14px; z-index: 2; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+  .dc-tag { left: 14px; background: rgba(255,255,255,.92); color: var(--primary-dark); }
+  .dc-badge { right: 14px; background: var(--primary); color: #fff; text-transform: uppercase; font-size: 11px; }
+  .dc-info { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .dc-name { display: block; font-family: var(--font-display); font-size: 26px; line-height: 1.1; }
+  .dc-desc { display: block; margin-top: 4px; font-size: 14px; color: #DCE8F5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .dc-price { flex: none; padding: 7px 12px; border-radius: 12px; background: #fff; color: var(--primary-dark); font-weight: 800; font-size: 15px; }
+  .dcard:focus-visible { outline: 3px solid rgba(43,132,208,.8); outline-offset: 3px; }
+  .deck-ctl { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; }
+  .dk-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--border); background: #fff; color: var(--primary-dark); cursor: pointer; transition: background-color .2s ease, transform .2s ease; }
+  .dk-btn svg { width: 18px; height: 18px; }
+  .dk-btn:hover { background: var(--bg-soft); }
+  .dk-btn:active { transform: scale(.94); }
+  .dk-pause .i-play { display: none; }
+  .dk-pause[aria-pressed="true"] .i-play { display: block; }
+  .dk-pause[aria-pressed="true"] .i-pause { display: none; }
+  .dk-count { min-width: 64px; text-align: center; font-size: 14px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  @media (min-width: 1024px) { .deck-stage { max-width: 600px; margin-top: 54px; } .dc-name { font-size: 30px; } }
+  @media (prefers-reduced-motion: reduce) { .dcard { transition: opacity .2s ease; } .dcard[data-pos="1"], .dcard[data-pos="2"] { transform: none; } }
+
   /* ===== Cari dan saring menu ===== */
   button.chip { font-family: inherit; cursor: pointer; }
   .msearch { position: relative; display: flex; align-items: center; margin: 4px 0 4px; }
@@ -948,10 +980,17 @@
       <div class="wrap">
         <div class="sec-head">
           <h2 id="menu-title" data-scribble="Menu">Menu</h2>
-          <p>Harga dalam Rupiah. Cari menu atau saring sesuai selera: panas, dingin, manis, atau pedas.</p>
         </div>
 
-        <figure class="banner"><img src="img/latte.webp" alt="Barista menuang latte art ke cangkir" width="960" height="916" loading="lazy" decoding="async"></figure>
+        <div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-label="Menu pilihan, bergilir otomatis">
+          <div class="deck-stage" id="deck-stage" aria-live="off"></div>
+          <div class="deck-ctl">
+            <button type="button" class="dk-btn" id="dk-prev" aria-label="Menu sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <span class="dk-count" id="dk-count" aria-hidden="true">1 / 24</span>
+            <button type="button" class="dk-btn" id="dk-next" aria-label="Menu berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            <button type="button" class="dk-btn dk-pause" id="dk-pause" aria-pressed="false" aria-label="Jeda putar otomatis"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+        </div>
 
         <div class="msearch">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -1408,6 +1447,7 @@
 <script src="js/menu.js"></script>
 <script src="js/walkers.js"></script>
 <script src="js/menu-filter.js"></script>
+<script src="js/menu-deck.js"></script>
 <!-- Vercel Web Analytics: nyalakan Analytics di dashboard project Vercel, lalu hapus tanda komentar pada baris di bawah.
 <script defer src="/_vercel/insights/script.js"></script>
 -->

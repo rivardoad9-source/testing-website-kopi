@@ -20,7 +20,8 @@ Halaman statis (`index.html` + `js/` + `img/` + `fonts/`), tanpa build step. Isi
 | Link Maps | `maps/search/?api=1&query=` |
 | Instagram | `kopisenjateduh` |
 | TikTok | `tiktok.com/@kopisenjateduh` dan `@kopisenjateduh` di section `<!-- TIKTOK -->`. Hapus section itu bila kedai tidak punya TikTok |
-| Foto | file di `img/` (latte banner, 3 tile persegi 600x600, format WebP) |
+| Foto Instagram | 3 tile persegi 600x600 di `img/ig-*.webp`, format WebP |
+| Kartu menu bergilir | dibuat otomatis dari daftar menu (`js/menu-deck.js`), memakai foto `data-img` tiap menu. Urutannya diselang-seling antar kategori, ganti kartu tiap 3,8 detik (`INTERVAL`) |
 | Galeri suasana | `img/gallery/g1.webp` sampai `g9.webp` (560x700, rasio 4:5) dan teks `alt` di section `<!-- GALERI -->` |
 | Coretan judul | atribut `data-scribble="Kata"` di `<h2>`, atau `<span class="scribble" data-draw>` untuk teks biasa |
 | Foto per menu | `data-img` (detail, 960x720) dan `data-thumb` (160x160) di `<li class="item">`, file di `img/menu/`. Sekarang memakai foto Pexels; ganti dengan foto produk asli kedai |
