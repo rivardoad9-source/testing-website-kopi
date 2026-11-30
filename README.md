@@ -24,7 +24,7 @@ Halaman statis (`index.html` + `img/` + `fonts/`), tanpa build step. Isi: hero b
 
 ## Tracking klik
 
-Setiap tombol penting punya `data-track`: `wa_hero`, `wa_sticky`, `wa_item`, `wa_promo`, `maps`, `instagram`. Event dikirim ke Vercel Web Analytics.
+Event yang dikirim ke Vercel Web Analytics: klik tombol (`wa_hero`, `wa_sticky`, `wa_promo`, `wa_checkout`, `maps`, `instagram`) dan alur belanja (`view_item`, `add_to_cart`, `open_cart`, `checkout`).
 
 1. Di dashboard project Vercel, buka tab Analytics, klik Enable.
 2. Di `index.html`, hapus tanda komentar pada baris `<script defer src="/_vercel/insights/script.js">` di bagian bawah.
