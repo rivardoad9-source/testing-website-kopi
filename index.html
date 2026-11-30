@@ -10,10 +10,15 @@
 <meta property="og:description" content="Slow coffee, warm dusk. Pesan via WhatsApp, lihat menu dan jam buka.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2392400E'/%3E%3Cpath d='M16 26h28v10a12 12 0 0 1-12 12h-4a12 12 0 0 1-12-12V26zm28 4h4a5 5 0 0 1 0 10h-4' fill='none' stroke='%23FEF3C7' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Calistoga&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/calistoga.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image" type="image/webp" fetchpriority="high">
 <style>
+  @font-face { font-family: "Calistoga"; src: url(fonts/calistoga.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url(fonts/inter-var.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+  /* Fallback dengan metrik mendekati, supaya pergantian font tidak menggeser layout */
+  @font-face { font-family: "Calistoga Fallback"; src: local("Georgia"), local("Times New Roman"); size-adjust: 104%; ascent-override: 92%; descent-override: 26%; line-gap-override: 0%; }
+  @font-face { font-family: "Inter Fallback"; src: local("Arial"), local("Helvetica"); size-adjust: 107%; ascent-override: 90%; descent-override: 22.4%; line-gap-override: 0%; }
   :root {
     --primary: #92400E;
     --primary-dark: #78350F;
@@ -28,8 +33,8 @@
     --wa: #15803D;
     --wa-dark: #166534;
     --radius: 18px;
-    --font-display: "Calistoga", Georgia, "Times New Roman", serif;
-    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-display: "Calistoga", "Calistoga Fallback", Georgia, "Times New Roman", serif;
+    --font-body: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 40px; --space-5: 64px;
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -477,12 +482,12 @@
   </footer>
 
   <!-- STICKY WHATSAPP -->
-  <div class="sticky">
+  <aside class="sticky" aria-label="Pesan cepat">
     <a data-wa="sticky" class="btn btn-wa" href="https://wa.me/6281298723887?text=Halo%20Kopi%20Senja%20Teduh%2C%20saya%20mau%20pesan." target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.04L2 22l5.09-1.54A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.31-.19-3.02.91.93-2.95-.2-.32A8.1 8.1 0 0 1 12.04 3.8zm-3.1 4.1c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.07 3.3 5.12 4.5 2.53 1 3.05.8 3.6.75.55-.05 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57z"/></svg>
       Pesan via WhatsApp
     </a>
-  </div>
+  </aside>
 </div>
 
 <script>
