@@ -265,6 +265,41 @@
   img.tile:hover { transform: scale(1.05); }
   .credit { margin-top: 4px; font-size: 12px; }
 
+  /* Promo */
+  .promo { position: relative; overflow: hidden; border-radius: 24px; padding: 24px 20px 20px; color: #FFF7E6;
+    background: linear-gradient(140deg, #78350F 0%, #92400E 45%, #C2410C 100%); box-shadow: 0 16px 40px rgba(120,53,15,.28); }
+  .promo::before { content: ""; position: absolute; top: -40%; left: -60%; width: 50%; height: 180%; transform: rotate(18deg);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent); animation: shine 4.5s ease-in-out 1.5s infinite; pointer-events: none; }
+  @keyframes shine { 0% { left: -60%; } 45%, 100% { left: 130%; } }
+  .promo::after { content: ""; position: absolute; right: -50px; top: -50px; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle, rgba(251,191,36,.45), transparent 70%); pointer-events: none; }
+  .promo-tag { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(252,211,77,.18); color: #FCD34D; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .promo h2 { color: #FFF7E6; font-size: 34px; margin-top: 10px; }
+  .promo-desc { margin-top: 8px; color: #FDEBD3; }
+  .promo-desc strong { color: #FCD34D; font-size: 18px; }
+  .promo-desc s { opacity: .7; white-space: nowrap; }
+  .promo-desc strong { white-space: nowrap; }
+  .promo-live { display: inline-flex; align-items: center; gap: 8px; margin: 14px 0 16px; font-size: 14px; font-weight: 600; color: #FFF7E6; }
+  .promo-live .dot { background: #FCD34D; }
+  .promo-live.on .dot { background: #4ADE80; box-shadow: 0 0 0 0 rgba(74,222,128,.6); animation: ping 1.6s ease-out infinite; }
+  @keyframes ping { to { box-shadow: 0 0 0 10px rgba(74,222,128,0); } }
+  .btn-light { background: #FFF7E6; color: var(--primary-dark); position: relative; z-index: 1; }
+  .btn-light:hover { background: #FCD34D; }
+
+  /* Reviews */
+  .rating { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .rating strong { color: var(--text); }
+  .stars { color: #F59E0B; letter-spacing: 2px; }
+  .stars .off { color: #E7D3A8; }
+  .reviews { display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 4px 16px 16px; scrollbar-width: none; overscroll-behavior-x: contain; scroll-padding-inline: 16px; }
+  .reviews::-webkit-scrollbar { display: none; }
+  .review { scroll-snap-align: start; margin: 0; background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 10px; transition: transform .3s ease, box-shadow .3s ease; }
+  .review:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(120,53,15,.12); }
+  .review blockquote { margin: 0; flex: 1; color: var(--text); font-size: 15.5px; }
+  .review blockquote::before { content: "\201C"; display: block; font-family: var(--font-display); font-size: 40px; line-height: .6; color: var(--secondary); margin-bottom: 4px; }
+  .review figcaption { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .review figcaption small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+  .avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; flex: none; background: linear-gradient(135deg, #F59E0B, #92400E); color: #fff; font-family: var(--font-display); }
+
   /* Desktop: split layout, hero foto menempel di kiri, konten scroll di kanan */
   @media (min-width: 1024px) {
     body { background: #FBE7C2; }
@@ -286,6 +321,8 @@
     main .wrap, footer .wrap { max-width: 560px; padding: 0 40px; }
     section:first-child { padding-top: 72px; }
     .chips { margin: 0 -40px 8px; padding: 12px 40px; }
+    .reviews { grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; margin: 0; padding: 4px 0 8px; }
+    .promo { padding: 28px; }
     .sticky { display: none; }
     .item { padding: 18px 20px; }
     footer { padding-bottom: 32px; }
@@ -297,7 +334,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .hero-photo, .hero-tint, .scroll-cue::after { animation: none !important; }
+    .hero-photo, .hero-tint, .scroll-cue::after, .promo::before, .promo-live.on .dot { animation: none !important; }
+    .review { transition: none; }
     .banner img { transform: none; transition: none; }
     .steam, .sun, .hero, .hero .wrap > *, .sticky, .tagline, .bean, .sticky .btn { animation: none !important; }
     .beans { display: none; }
@@ -337,7 +375,7 @@
 
 
       <div class="hero-actions">
-        <a data-wa="hero" class="btn btn-wa" href="https://wa.me/6281298723887?text=Halo%20Kopi%20Senja%20Teduh%2C%20saya%20mau%20pesan." target="_blank" rel="noopener">
+        <a data-wa="hero" data-track="wa_hero" class="btn btn-wa" href="https://wa.me/6281298723887?text=Halo%20Kopi%20Senja%20Teduh%2C%20saya%20mau%20pesan." target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.04L2 22l5.09-1.54A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.31-.19-3.02.91.93-2.95-.2-.32A8.1 8.1 0 0 1 12.04 3.8zm-3.1 4.1c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.07 3.3 5.12 4.5 2.53 1 3.05.8 3.6.75.55-.05 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57z"/></svg>
           Pesan via WhatsApp
         </a>
@@ -348,6 +386,19 @@
   </header>
 
   <main>
+    <!-- PROMO: ganti isi, harga, dan jadwal sesuai promo asli. Jadwal dibaca script lewat data-days dan data-start/data-end (jam). -->
+    <section id="promo" aria-labelledby="promo-title">
+      <div class="wrap">
+        <div class="promo" data-days="1,2,3,4" data-start="14" data-end="17">
+          <p class="promo-tag">This Week's Special</p>
+          <h2 id="promo-title">Senja Hour</h2>
+          <p class="promo-desc">2 gelas Kopi Senja cuma <strong>Rp 40.000</strong> <s>Rp 48.000</s>. Berlaku Senin sampai Kamis, jam 14.00 sampai 17.00.</p>
+          <p class="promo-live" id="promo-live" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="promo-text">Senin sampai Kamis, 14.00 sampai 17.00</span></p>
+          <a data-wa="promo" data-track="wa_promo" class="btn btn-light btn-block" href="https://wa.me/6281298723887" target="_blank" rel="noopener">Ambil Promo via WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
     <!-- MENU -->
     <section id="menu" aria-labelledby="menu-title">
       <div class="wrap">
@@ -368,31 +419,58 @@
         <div class="cat" id="coffee">
           <h3>Coffee <span>Kopi</span></h3>
           <ul class="items">
-            <li><a class="item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Kopi Senja" data-price="Rp 24.000" aria-label="Pesan Kopi Senja, Rp 24.000, via WhatsApp"><div><p class="item-name">Kopi Senja <span class="badge">Best Seller</span></p><p class="item-desc">Es kopi susu dengan gula aren, andalan rumah.</p></div><span class="side"><span class="price">Rp 24.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
-            <li><a class="item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Americano" data-price="Rp 20.000" aria-label="Pesan Americano, Rp 20.000, via WhatsApp"><div><p class="item-name">Americano</p><p class="item-desc">Espresso ganda, air panas, bersih dan tegas.</p></div><span class="side"><span class="price">Rp 20.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
-            <li><a class="item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Flat White" data-price="Rp 28.000" aria-label="Pesan Flat White, Rp 28.000, via WhatsApp"><div><p class="item-name">Flat White</p><p class="item-desc">Espresso dengan susu steam yang halus dan pekat.</p></div><span class="side"><span class="price">Rp 28.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
-            <li><a class="item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="V60 Manual Brew" data-price="Rp 30.000" aria-label="Pesan V60 Manual Brew, Rp 30.000, via WhatsApp"><div><p class="item-name">V60 Manual Brew</p><p class="item-desc">Biji pilihan barista hari ini, diseduh per cangkir.</p></div><span class="side"><span class="price">Rp 30.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
+            <li><a class="item" data-track="wa_item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Kopi Senja" data-price="Rp 24.000" aria-label="Pesan Kopi Senja, Rp 24.000, via WhatsApp"><div><p class="item-name">Kopi Senja <span class="badge">Best Seller</span></p><p class="item-desc">Es kopi susu dengan gula aren, andalan rumah.</p></div><span class="side"><span class="price">Rp 24.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
+            <li><a class="item" data-track="wa_item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Americano" data-price="Rp 20.000" aria-label="Pesan Americano, Rp 20.000, via WhatsApp"><div><p class="item-name">Americano</p><p class="item-desc">Espresso ganda, air panas, bersih dan tegas.</p></div><span class="side"><span class="price">Rp 20.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
+            <li><a class="item" data-track="wa_item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Flat White" data-price="Rp 28.000" aria-label="Pesan Flat White, Rp 28.000, via WhatsApp"><div><p class="item-name">Flat White</p><p class="item-desc">Espresso dengan susu steam yang halus dan pekat.</p></div><span class="side"><span class="price">Rp 28.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
+            <li><a class="item" data-track="wa_item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="V60 Manual Brew" data-price="Rp 30.000" aria-label="Pesan V60 Manual Brew, Rp 30.000, via WhatsApp"><div><p class="item-name">V60 Manual Brew</p><p class="item-desc">Biji pilihan barista hari ini, diseduh per cangkir.</p></div><span class="side"><span class="price">Rp 30.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
           </ul>
         </div>
 
         <div class="cat" id="non-coffee">
           <h3>Non Coffee <span>Non Kopi</span></h3>
           <ul class="items">
-            <li><a class="item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Matcha Latte" data-price="Rp 28.000" aria-label="Pesan Matcha Latte, Rp 28.000, via WhatsApp"><div><p class="item-name">Matcha Latte <span class="badge">Best Seller</span></p><p class="item-desc">Matcha dengan susu, tidak terlalu manis.</p></div><span class="side"><span class="price">Rp 28.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
-            <li><a class="item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Teduh Chocolate" data-price="Rp 26.000" aria-label="Pesan Teduh Chocolate, Rp 26.000, via WhatsApp"><div><p class="item-name">Teduh Chocolate</p><p class="item-desc">Cokelat pekat dengan susu hangat dan sedikit garam.</p></div><span class="side"><span class="price">Rp 26.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
-            <li><a class="item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Spiced Tea Tarik" data-price="Rp 22.000" aria-label="Pesan Spiced Tea Tarik, Rp 22.000, via WhatsApp"><div><p class="item-name">Spiced Tea Tarik</p><p class="item-desc">Teh tarik dengan kayu manis dan jahe.</p></div><span class="side"><span class="price">Rp 22.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
-            <li><a class="item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Lemongrass Soda" data-price="Rp 20.000" aria-label="Pesan Lemongrass Soda, Rp 20.000, via WhatsApp"><div><p class="item-name">Lemongrass Soda</p><p class="item-desc">Sereh, lemon, dan soda. Segar untuk siang terik.</p></div><span class="side"><span class="price">Rp 20.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
+            <li><a class="item" data-track="wa_item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Matcha Latte" data-price="Rp 28.000" aria-label="Pesan Matcha Latte, Rp 28.000, via WhatsApp"><div><p class="item-name">Matcha Latte <span class="badge">Best Seller</span></p><p class="item-desc">Matcha dengan susu, tidak terlalu manis.</p></div><span class="side"><span class="price">Rp 28.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
+            <li><a class="item" data-track="wa_item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Teduh Chocolate" data-price="Rp 26.000" aria-label="Pesan Teduh Chocolate, Rp 26.000, via WhatsApp"><div><p class="item-name">Teduh Chocolate</p><p class="item-desc">Cokelat pekat dengan susu hangat dan sedikit garam.</p></div><span class="side"><span class="price">Rp 26.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
+            <li><a class="item" data-track="wa_item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Spiced Tea Tarik" data-price="Rp 22.000" aria-label="Pesan Spiced Tea Tarik, Rp 22.000, via WhatsApp"><div><p class="item-name">Spiced Tea Tarik</p><p class="item-desc">Teh tarik dengan kayu manis dan jahe.</p></div><span class="side"><span class="price">Rp 22.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
+            <li><a class="item" data-track="wa_item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Lemongrass Soda" data-price="Rp 20.000" aria-label="Pesan Lemongrass Soda, Rp 20.000, via WhatsApp"><div><p class="item-name">Lemongrass Soda</p><p class="item-desc">Sereh, lemon, dan soda. Segar untuk siang terik.</p></div><span class="side"><span class="price">Rp 20.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
           </ul>
         </div>
 
         <div class="cat" id="food">
           <h3>Food <span>Makanan</span></h3>
           <ul class="items">
-            <li><a class="item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Choco Cheese Toast" data-price="Rp 22.000" aria-label="Pesan Choco Cheese Toast, Rp 22.000, via WhatsApp"><div><p class="item-name">Choco Cheese Toast <span class="badge">Best Seller</span></p><p class="item-desc">Roti bakar tebal dengan cokelat leleh dan keju parut.</p></div><span class="side"><span class="price">Rp 22.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
-            <li><a class="item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Nasi Goreng Kampung" data-price="Rp 30.000" aria-label="Pesan Nasi Goreng Kampung, Rp 30.000, via WhatsApp"><div><p class="item-name">Nasi Goreng Kampung</p><p class="item-desc">Nasi goreng bumbu rumahan dengan telur dan kerupuk.</p></div><span class="side"><span class="price">Rp 30.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
-            <li><a class="item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Honey Banana Fritters" data-price="Rp 20.000" aria-label="Pesan Honey Banana Fritters, Rp 20.000, via WhatsApp"><div><p class="item-name">Honey Banana Fritters</p><p class="item-desc">Pisang goreng renyah disiram madu.</p></div><span class="side"><span class="price">Rp 20.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
-            <li><a class="item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Almond Croissant" data-price="Rp 26.000" aria-label="Pesan Almond Croissant, Rp 26.000, via WhatsApp"><div><p class="item-name">Almond Croissant</p><p class="item-desc">Croissant berlapis dengan isian krim almond.</p></div><span class="side"><span class="price">Rp 26.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
+            <li><a class="item" data-track="wa_item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Choco Cheese Toast" data-price="Rp 22.000" aria-label="Pesan Choco Cheese Toast, Rp 22.000, via WhatsApp"><div><p class="item-name">Choco Cheese Toast <span class="badge">Best Seller</span></p><p class="item-desc">Roti bakar tebal dengan cokelat leleh dan keju parut.</p></div><span class="side"><span class="price">Rp 22.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
+            <li><a class="item" data-track="wa_item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Nasi Goreng Kampung" data-price="Rp 30.000" aria-label="Pesan Nasi Goreng Kampung, Rp 30.000, via WhatsApp"><div><p class="item-name">Nasi Goreng Kampung</p><p class="item-desc">Nasi goreng bumbu rumahan dengan telur dan kerupuk.</p></div><span class="side"><span class="price">Rp 30.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
+            <li><a class="item" data-track="wa_item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Honey Banana Fritters" data-price="Rp 20.000" aria-label="Pesan Honey Banana Fritters, Rp 20.000, via WhatsApp"><div><p class="item-name">Honey Banana Fritters</p><p class="item-desc">Pisang goreng renyah disiram madu.</p></div><span class="side"><span class="price">Rp 20.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
+            <li><a class="item" data-track="wa_item" href="https://wa.me/6281298723887" target="_blank" rel="noopener" data-item="Almond Croissant" data-price="Rp 26.000" aria-label="Pesan Almond Croissant, Rp 26.000, via WhatsApp"><div><p class="item-name">Almond Croissant</p><p class="item-desc">Croissant berlapis dengan isian krim almond.</p></div><span class="side"><span class="price">Rp 26.000</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></a></li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS: contoh ulasan untuk kedai fiktif. Ganti dengan ulasan asli pelanggan (dengan izin) sebelum dipakai untuk bisnis nyata. -->
+    <section id="reviews" aria-labelledby="rev-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="rev-title">What People Say</h2>
+          <p class="rating"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>4,8</strong> dari 5 &middot; 120+ ulasan</p>
+        </div>
+        <div class="reviews" tabindex="0" aria-label="Ulasan pelanggan, geser untuk melihat lainnya">
+          <figure class="review">
+            <div class="stars" aria-label="5 dari 5 bintang">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>Kopi Senja-nya pas, manis gula arennya tidak berlebihan. Tempat favorit buat mengerjakan tugas sore.</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">N</span>Nadia <small>Mahasiswi</small></figcaption>
+          </figure>
+          <figure class="review">
+            <div class="stars" aria-label="5 dari 5 bintang">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>Pesan lewat WhatsApp, 10 menit kemudian sudah siap diambil. Praktis untuk yang berangkat kerja pagi.</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">B</span>Bima <small>Karyawan</small></figcaption>
+          </figure>
+          <figure class="review">
+            <div class="stars" aria-label="4 dari 5 bintang">&#9733;&#9733;&#9733;&#9733;<span class="off">&#9733;</span></div>
+            <blockquote>V60-nya bersih dan baristanya mau menjelaskan biji yang dipakai. Suasananya teduh, enak untuk ngobrol lama.</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">S</span>Sari <small>Pencinta kopi</small></figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -448,7 +526,7 @@
           <strong>Jl. Contoh Senja No. 00</strong>
           <span>Kecamatan Teduh, Kota Contoh 00000</span>
         </div>
-        <a class="btn btn-solid btn-block" href="https://www.google.com/maps/search/?api=1&query=Kopi+Senja+Teduh" target="_blank" rel="noopener">
+        <a class="btn btn-solid btn-block" data-track="maps" href="https://www.google.com/maps/search/?api=1&query=Kopi+Senja+Teduh" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
           Buka di Maps
         </a>
@@ -463,12 +541,12 @@
           <p class="eyebrow">Follow Along</p>
           <p class="ig-handle">@kopisenjateduh</p>
           <p style="color:var(--muted)">Menu baru, jadwal live music, dan suasana sore di kedai.</p>
-          <a class="ig-tiles" href="https://www.instagram.com/kopisenjateduh" target="_blank" rel="noopener" aria-label="Lihat foto di Instagram @kopisenjateduh">
+          <a class="ig-tiles" data-track="instagram" href="https://www.instagram.com/kopisenjateduh" target="_blank" rel="noopener" aria-label="Lihat foto di Instagram @kopisenjateduh">
             <img class="tile" src="img/ig-latte.webp" alt="Latte art di cangkir hitam" width="600" height="600" loading="lazy" decoding="async">
             <img class="tile" src="img/ig-grind.webp" alt="Grinder berisi biji kopi" width="600" height="600" loading="lazy" decoding="async">
             <img class="tile" src="img/ig-cafe.webp" alt="Suasana kafe yang ramai" width="600" height="600" loading="lazy" decoding="async">
           </a>
-          <a class="btn btn-ghost btn-block" href="https://www.instagram.com/kopisenjateduh" target="_blank" rel="noopener">
+          <a class="btn btn-ghost btn-block" data-track="instagram" href="https://www.instagram.com/kopisenjateduh" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
             Buka Instagram
           </a>
@@ -483,7 +561,7 @@
 
   <!-- STICKY WHATSAPP -->
   <aside class="sticky" aria-label="Pesan cepat">
-    <a data-wa="sticky" class="btn btn-wa" href="https://wa.me/6281298723887?text=Halo%20Kopi%20Senja%20Teduh%2C%20saya%20mau%20pesan." target="_blank" rel="noopener">
+    <a data-wa="sticky" data-track="wa_sticky" class="btn btn-wa" href="https://wa.me/6281298723887?text=Halo%20Kopi%20Senja%20Teduh%2C%20saya%20mau%20pesan." target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.04L2 22l5.09-1.54A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.31-.19-3.02.91.93-2.95-.2-.32A8.1 8.1 0 0 1 12.04 3.8zm-3.1 4.1c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.07 3.3 5.12 4.5 2.53 1 3.05.8 3.6.75.55-.05 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57z"/></svg>
       Pesan via WhatsApp
     </a>
@@ -520,7 +598,8 @@
     var form = '\n\nNama: \nAmbil di kedai / Antar: ';
     var msg = {
       hero: 'Halo Kopi Senja Teduh, saya mau pesan (dari website).' + form,
-      sticky: 'Halo Kopi Senja Teduh, saya mau pesan (dari website).' + form + '\nPesanan: '
+      sticky: 'Halo Kopi Senja Teduh, saya mau pesan (dari website).' + form + '\nPesanan: ',
+      promo: 'Halo Kopi Senja Teduh, saya mau ambil promo Senja Hour: 2x Kopi Senja Rp 40.000 (dari website).' + form
     };
     document.querySelectorAll('[data-wa]').forEach(function (a) {
       a.href = WA + encodeURIComponent(msg[a.getAttribute('data-wa')]);
@@ -529,13 +608,55 @@
       var text = 'Halo Kopi Senja Teduh, saya mau pesan 1x ' + a.dataset.item + ' (' + a.dataset.price + ') dari menu website.' + form;
       a.href = WA + encodeURIComponent(text);
     });
+    // Status promo live: sedang berlaku dengan hitung mundur, atau kapan mulai lagi (zona waktu Jakarta).
+    (function () {
+      var box = document.querySelector('.promo'); if (!box) return;
+      var days = box.dataset.days.split(',').map(Number), start = +box.dataset.start * 60, end = +box.dataset.end * 60;
+      var names = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      var live = document.getElementById('promo-live'), text = document.getElementById('promo-text');
+      function now() {
+        var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jakarta', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+        var g = function (t) { return parts.filter(function (x) { return x.type === t; })[0].value; };
+        return { day: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')), mins: (parseInt(g('hour'), 10) % 24) * 60 + parseInt(g('minute'), 10) };
+      }
+      function hhmm(m) { return String(Math.floor(m / 60)).padStart(2, '0') + '.' + String(m % 60).padStart(2, '0'); }
+      function tick() {
+        try {
+          var n = now();
+          var active = days.indexOf(n.day) > -1 && n.mins >= start && n.mins < end;
+          live.classList.toggle('on', active);
+          if (active) {
+            var left = end - n.mins, h = Math.floor(left / 60), m = left % 60;
+            text.textContent = 'Sedang berlaku, sisa ' + (h ? h + ' jam ' : '') + m + ' menit';
+          } else {
+            var d = n.day, label = 'hari ini';
+            if (!(days.indexOf(d) > -1 && n.mins < start)) {
+              for (var i = 1; i <= 7; i++) { d = (n.day + i) % 7; if (days.indexOf(d) > -1) break; }
+              label = i === 1 ? 'besok' : names[d];
+            }
+            text.textContent = 'Mulai lagi ' + label + ' jam ' + hhmm(start);
+          }
+        } catch (e) {}
+      }
+      tick(); setInterval(tick, 30000);
+    })();
+
+    // Tracking klik untuk Vercel Analytics. Aman dijalankan walau Analytics belum aktif.
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('[data-track]');
+      if (!t) return;
+      try { window.va('event', { name: t.dataset.track, data: { item: t.dataset.item || '' } }); } catch (err) {}
+    });
+
     // Fade in saat masuk layar, fade out saat keluar.
     if ('IntersectionObserver' in window) {
       document.documentElement.classList.add('js');
-      var targets = document.querySelectorAll('.banner, .sec-head,.chips, .menu-hint, .cat h3, .items li, #hours .card, .map, .addr, #location .btn, #instagram .card');
+      var targets = document.querySelectorAll('.promo, .review, .banner, .sec-head,.chips, .menu-hint, .cat h3, .items li, #hours .card, .map, .addr, #location .btn, #instagram .card');
       document.querySelectorAll('.items').forEach(function (ul) {
         ul.querySelectorAll('li').forEach(function (li, i) { li.style.setProperty('--d', (i * 0.07) + 's'); });
       });
+      document.querySelectorAll('.review').forEach(function (r, i) { r.style.setProperty('--d', (i * 0.1) + 's'); });
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) { e.target.classList.toggle('in', e.isIntersecting); });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
@@ -607,5 +728,8 @@
     if (y) y.textContent = new Date().getFullYear();
   })();
 </script>
+<!-- Vercel Web Analytics: nyalakan Analytics di dashboard project Vercel, lalu hapus tanda komentar pada baris di bawah.
+<script defer src="/_vercel/insights/script.js"></script>
+-->
 </body>
 </html>

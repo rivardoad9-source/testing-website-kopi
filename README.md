@@ -2,18 +2,31 @@
 
 Landing page mobile first untuk kedai fiktif **Kopi Senja Teduh**, dipakai sebagai pengganti Linktree di bio Instagram.
 
-Satu file statis (`index.html`), tanpa build step. Isi: hero dengan status buka live, menu 3 kategori yang tiap itemnya bisa ditap untuk pesan via WhatsApp, jam buka weekday dan weekend, lokasi, Instagram, dan tombol WhatsApp sticky.
+Halaman statis (`index.html` + `img/` + `fonts/`), tanpa build step. Isi: hero foto dengan status buka live, promo dengan hitung mundur, menu 3 kategori yang tiap itemnya bisa ditap untuk pesan via WhatsApp, ulasan, jam buka, lokasi, Instagram, dan tombol WhatsApp sticky. Layout desktop split: hero di kiri, konten di kanan.
 
-## Ganti placeholder
+## Ganti konten sebelum dipakai untuk bisnis nyata
 
 | Yang diganti | Cari di `index.html` |
 |---|---|
-| Nomor WhatsApp | `6281298723887` (format 62 tanpa angka 0 di depan) |
+| Nomor WhatsApp | `6281298723887` (format 62 tanpa angka 0 di depan, ada di beberapa tempat) |
+| Menu dan harga | `data-item` dan `data-price` di tiap item, plus teks nama, deskripsi, dan harga |
+| Best seller | `<span class="badge">Best Seller</span>` |
+| Promo | section `<!-- PROMO`: teks, harga, `data-days` (0 Minggu sampai 6 Sabtu), `data-start` dan `data-end` (jam), dan pesan `promo:` di script |
+| Ulasan | section `<!-- REVIEWS`: isinya **contoh**, ganti dengan ulasan asli pelanggan (dengan izin) dan rating asli |
+| Jam buka | teks di section `#hours` dan angka jam di script (`8 * 60`, `22 * 60`, dst) |
 | Alamat | `Jl. Contoh Senja` dan `Kecamatan Teduh` |
 | Peta | komentar `Placeholder peta`, ganti SVG dengan iframe embed Google Maps |
 | Link Maps | `maps/search/?api=1&query=` |
 | Instagram | `kopisenjateduh` |
-| Jam buka | teks di section `#hours` dan angka jam di script (`8 * 60`, `22 * 60`, dst) |
+| Foto | file di `img/` (hero portrait, latte banner, 3 tile persegi 600x600, format WebP) |
+
+## Tracking klik
+
+Setiap tombol penting punya `data-track`: `wa_hero`, `wa_sticky`, `wa_item`, `wa_promo`, `maps`, `instagram`. Event dikirim ke Vercel Web Analytics.
+
+1. Di dashboard project Vercel, buka tab Analytics, klik Enable.
+2. Di `index.html`, hapus tanda komentar pada baris `<script defer src="/_vercel/insights/script.js">` di bagian bawah.
+3. Push. Pageview gratis di paket Hobby; custom event (klik per tombol) butuh paket Pro.
 
 ## Deploy gratis ke Vercel
 
@@ -21,3 +34,7 @@ Satu file statis (`index.html`), tanpa build step. Isi: hero dengan status buka 
 2. Add New, Project, pilih repo `testing-website-kopi`, Import.
 3. Framework Preset: Other. Build command dan output directory dikosongkan.
 4. Deploy. Setiap push ke `main` otomatis deploy ulang.
+
+## Kredit
+
+Foto: Unsplash via Wikimedia Commons, CC0. Font: Calistoga dan Inter (SIL Open Font License, lisensi di `fonts/`).
