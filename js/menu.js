@@ -58,8 +58,21 @@
     'Choco Cheese Toast': { art: 'toast', tags: ['Manis', '2 potong', 'Hangat'], long: 'Roti bakar tebal dengan mentega, cokelat leleh, dan keju parut. Renyah di luar, lembut di dalam.' },
     'Nasi Goreng Kampung': { art: 'rice', tags: ['Pedas sedang', 'Telur mata sapi', 'Kerupuk'], long: 'Nasi goreng bumbu rumahan dengan terasi dan cabai, telur mata sapi, dan kerupuk. Porsi mengenyangkan untuk makan siang.' },
     'Honey Banana Fritters': { art: 'fritters', tags: ['Manis', 'Hangat', 'Untuk berbagi'], long: 'Pisang kepok goreng tepung yang renyah, disiram madu hutan. Enak dimakan selagi hangat bersama kopi hitam.' },
-    'Almond Croissant': { art: 'croissant', tags: ['Panggang harian', 'Krim almond'], long: 'Croissant mentega berlapis dengan isian krim almond dan taburan almond panggang. Stok terbatas setiap hari.' }
+    'Almond Croissant': { art: 'croissant', tags: ['Panggang harian', 'Krim almond'], long: 'Croissant mentega berlapis dengan isian krim almond dan taburan almond panggang. Stok terbatas setiap hari.' },
+    'Cappuccino': { art: 'hot', c: ['#B5784A'], latte: true, tags: ['Panas', 'Foam tebal', '8 oz'], long: 'Espresso dengan susu steam dan foam yang tebal dan lembut. Lebih ringan dari flat white, cocok untuk pagi hari.' },
+    'Caffe Latte': { art: 'iced', c: ['#F0DEC4', '#C69A6B', '#7A4A24'], tags: ['Dingin', 'Creamy', '16 oz'], long: 'Espresso dua shot dengan susu segar dalam jumlah banyak, disajikan dingin di gelas tinggi. Rasa kopinya lembut, cocok untuk yang tidak suka pahit.' },
+    'Cold Brew': { art: 'iced', c: ['#C9A27A', '#5A2D0C', '#2B1408'], tags: ['Dingin', 'Tanpa susu', 'Seduh 16 jam'], long: 'Bubuk kopi direndam dalam air dingin selama 16 jam, lalu disaring. Hasilnya bersih, rendah asam, dan manis alami tanpa gula.' },
+    'Affogato': { art: 'iced', c: ['#F3EAD3', '#C69A6B', '#5A2D0C'], tags: ['Dessert', 'Manis', 'Dingin'], long: 'Satu scoop es krim vanila disiram espresso panas. Dingin dan panas bertemu dalam satu gelas, enak sebagai penutup makan.' },
+    'Lychee Tea': { art: 'iced', c: ['#F6E3A8', '#E8C26A', '#9CC98A'], tags: ['Dingin', 'Tanpa kopi', 'Segar'], long: 'Teh dingin dengan buah leci, irisan lemon, dan daun mint. Wangi dan segar dengan manis yang ringan.' },
+    'Thai Tea': { art: 'iced', c: ['#F3D9B1', '#E08A2E', '#8A4A12'], tags: ['Dingin', 'Tanpa kopi', 'Manis'], long: 'Teh Thailand pekat dengan susu dan es batu. Manis, creamy, dan berwarna oranye khas.' },
+    'Strawberry Smoothie': { art: 'iced', c: ['#F9D6DC', '#E8707F', '#C23B52'], tags: ['Dingin', 'Tanpa kopi', 'Mengandung susu'], long: 'Stroberi segar diblender dengan yogurt dan es. Kental dan segar.' },
+    'Fresh Orange Juice': { art: 'soda', c: ['#FFD27A'], tags: ['Dingin', 'Tanpa kopi', 'Tanpa gula tambahan'], long: 'Jeruk diperas saat dipesan, tanpa gula tambahan. Asam manis alami dan segar.' },
+    'French Fries': { art: 'fritters', tags: ['Gurih', 'Untuk berbagi', 'Saus sambal'], long: 'Kentang goreng potong tebal, renyah di luar dan lembut di dalam, disajikan dengan saus sambal dan mayones.' },
+    'Chicken Katsu Rice': { art: 'rice', tags: ['Gurih', 'Mengenyangkan', 'Nasi hangat'], long: 'Dada ayam berbalut tepung panko yang digoreng renyah, disajikan dengan nasi hangat, saus katsu, dan salad wortel.' },
+    'Mie Goreng Jawa': { art: 'rice', tags: ['Pedas sedang', 'Telur', 'Kerupuk'], long: 'Mie kuning digoreng dengan bumbu Jawa yang manis gurih, dilengkapi telur, kerupuk, dan acar timun. Tingkat pedas bisa diatur.' },
+    'Cheesecake': { art: 'croissant', tags: ['Manis', 'Dessert', 'Disajikan dingin'], long: 'Cheesecake panggang bertekstur lembut dengan dasar biskuit renyah dan saus cokelat. Satu potong cukup untuk berdua.' }
   };
+  window.KST_INFO = INFO;
 
   /* ---------- Ilustrasi (SVG) ---------- */
   function art(name, big) {
@@ -211,7 +224,7 @@
       return a;
     }
     if (heroWa) { var hc = contactBtn('wa_contact_hero', 'hero-wa'); var acts = heroWa.parentNode; acts.appendChild(hc); }
-    if (mapsEl && mapsEl.parentNode) mapsEl.parentNode.insertBefore(contactBtn('wa_contact_location'), mapsEl.nextSibling);
+    if (mapsEl && mapsEl.parentNode) mapsEl.parentNode.insertBefore(contactBtn('wa_contact_location', 'btn-block loc-wa'), mapsEl.nextSibling);
     toMaps(heroWa, 'Petunjuk Arah', 'maps_hero');
     if (stickyWa) {
       stickyWa.removeAttribute('data-wa'); stickyWa.setAttribute('data-track', 'wa_contact_sticky');
