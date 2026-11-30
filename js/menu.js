@@ -450,16 +450,79 @@
     var gTrack = gal.querySelector('.g-track');
     var originals = Array.prototype.slice.call(gTrack.children);
     originals.forEach(function (b) { skeleton(b.querySelector('.g-item')); });
-    if (!reduce) {
-      originals.forEach(function (li) {
-        var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true');
-        c.querySelector('button').tabIndex = -1;
-        gTrack.appendChild(c); skeleton(c.querySelector('.g-item'));
-      });
-      gal.classList.add('marquee');
-      var tt; gal.addEventListener('touchstart', function () { clearTimeout(tt); gal.classList.add('touching'); }, { passive: true });
-      gal.addEventListener('touchend', function () { tt = setTimeout(function () { gal.classList.remove('touching'); }, 1500); }, { passive: true });
+    // Duplikat untuk loop tanpa ujung (kedua arah)
+    originals.forEach(function (li) {
+      var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true');
+      c.querySelector('button').tabIndex = -1;
+      gTrack.appendChild(c); skeleton(c.querySelector('.g-item'));
+    });
+    gal.setAttribute('data-lenis-prevent-touch', '');
+    var pos = 0, paused = false, resumeT, visibleG = false, lastT = performance.now(), lastSet = -999;
+    function half() { return gTrack.scrollWidth / 2; }
+    // Posisi dijaga di rentang [off, off + half) supaya selalu ada ruang geser ke kiri dan kanan.
+    function off() { return Math.max(0, Math.min(400, half() - gal.clientWidth)); }
+    function setPos(x) {
+      var h = half(), o = off();
+      if (h > 0) { while (x >= o + h) x -= h; while (x < o) x += h; }
+      pos = x; gal.scrollLeft = x; lastSet = gal.scrollLeft;
     }
+    requestAnimationFrame(function () { setPos(off()); });
+    addEventListener('resize', function () { setPos(pos); });
+    function pause() { paused = true; clearTimeout(resumeT); }
+    function resumeSoon(ms) { clearTimeout(resumeT); resumeT = setTimeout(function () { paused = false; }, ms || 2500); }
+    gal.addEventListener('scroll', function () {
+      if (Math.abs(gal.scrollLeft - lastSet) < 1.5) return;   // scroll dari script sendiri
+      pos = gal.scrollLeft;
+      var h = half(), o = off();
+      if (h > 0 && (pos < o || pos >= o + h)) setPos(pos);
+    }, { passive: true });
+    (function loop(now) {
+      var dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+      if (!reduce && !paused && visibleG && !document.hidden) setPos(pos + 28 * dt);
+      requestAnimationFrame(loop);
+    })(lastT);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visibleG = es[0].isIntersecting; }).observe(gal);
+    gal.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') pause(); });
+    gal.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') resumeSoon(1200); });
+    gal.addEventListener('touchstart', function () { pause(); }, { passive: true });
+    gal.addEventListener('touchend', function () { resumeSoon(3000); }, { passive: true });
+    gal.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { pause(); resumeSoon(2500); } }, { passive: true });
+    gal.addEventListener('focusin', pause);
+    gal.addEventListener('focusout', function () { resumeSoon(); });
+    // Drag dengan mouse
+    var dragX = null, dragStart = 0, dragged = false;
+    gal.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dragX = e.clientX; dragStart = pos; dragged = false; pause();
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (dragX === null) return;
+      var dx = e.clientX - dragX;
+      if (!dragged && Math.abs(dx) > 5) { dragged = true; gal.classList.add('dragging'); }
+      if (dragged) setPos(dragStart - dx);
+    });
+    window.addEventListener('pointerup', function () {
+      if (dragX === null) return;
+      dragX = null;
+      setTimeout(function () { gal.classList.remove('dragging'); }, 0);
+      if (!gal.matches(':hover')) resumeSoon(1500);
+    });
+    gal.addEventListener('click', function (e) { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+    // Tombol panah: geser halus satu-dua foto
+    function nudge(dir) {
+      pause();
+      var step = (gTrack.querySelector('li').offsetWidth + 14) * (innerWidth >= 1024 ? 2 : 1) * dir;
+      var from = pos, t0 = performance.now(), dur = reduce ? 1 : 520;
+      (function anim(now) {
+        var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        setPos(from + step * e);
+        if (k < 1) requestAnimationFrame(anim); else resumeSoon(3500);
+      })(t0);
+    }
+    var gp = document.querySelector('.g-prev'), gn = document.querySelector('.g-next');
+    if (gp) gp.addEventListener('click', function () { nudge(-1); });
+    if (gn) gn.addEventListener('click', function () { nudge(1); });
+    gal.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); nudge(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); nudge(-1); } });
     var shots = originals.map(function (li) { var im = li.querySelector('img'); return { src: im.getAttribute('src'), alt: im.alt }; });
     var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbCount = document.getElementById('lb-count'), cur = 0, lbOpener = null;
     function show(i, dir) {

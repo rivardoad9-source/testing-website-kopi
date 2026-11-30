@@ -823,6 +823,23 @@
     .g-track { padding: 0 16px; }
     .g-item, .g-item img, .lb-fig img { transition: none; animation: none !important; }
   }
+
+  /* ===== Galeri yang bisa digeser ===== */
+  #gallery .wrap { position: relative; }
+  .g-nav { display: flex; gap: 8px; justify-content: flex-end; margin: -6px 0 6px; }
+  .g-btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid #CFE5F8; background: #FFFFFF; color: #0F3B66; cursor: pointer;
+    box-shadow: 0 3px 0 #CFE5F8; transition: transform .15s ease, box-shadow .15s ease, background-color .2s ease; }
+  .g-btn svg { width: 20px; height: 20px; }
+  .g-btn:hover { background: #F1F8FF; transform: translateY(-1px); }
+  .g-btn:active { transform: translateY(3px); box-shadow: 0 0 0 #CFE5F8; }
+  .gallery { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; -webkit-overflow-scrolling: touch; }
+  .gallery::-webkit-scrollbar { display: none; }
+  .gallery.dragging { cursor: grabbing; }
+  .gallery.dragging .g-item { pointer-events: none; }
+  .gallery.marquee .g-track { animation: none; }
+  .g-track { padding: 0 16px; }
+  .g-item img { -webkit-user-drag: none; user-select: none; }
+  @media (min-width: 1024px) { .g-nav { position: absolute; right: 48px; bottom: 6px; margin: 0; } .g-track { padding: 0 48px; } }
 </style>
 </head>
 <body>
@@ -950,7 +967,11 @@
       <div class="wrap">
         <div class="sec-head">
           <h2 id="gal-title" data-scribble="Café">Inside the Café</h2>
-          <p>Suasana yang menunggu kamu: meja dekat jendela, barista yang ramah, dan obrolan panjang. Tap foto untuk memperbesar.</p>
+          <p>Suasana yang menunggu kamu: meja dekat jendela, barista yang ramah, dan obrolan panjang. Geser untuk lihat lainnya, tap foto untuk memperbesar.</p>
+        </div>
+        <div class="g-nav">
+          <button type="button" class="g-btn g-prev" aria-label="Geser galeri ke kiri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button type="button" class="g-btn g-next" aria-label="Geser galeri ke kanan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
         </div>
       </div>
       <div class="gallery" tabindex="0" aria-label="Galeri foto suasana kafe">
