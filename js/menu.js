@@ -200,13 +200,28 @@
       a.classList.remove('btn-wa'); a.classList.add('btn-solid');
       a.innerHTML = PIN + label;
     }
-    toMaps(document.querySelector('[data-wa="hero"]'), 'Petunjuk Arah', 'maps_hero');
-    toMaps(document.querySelector('[data-wa="sticky"]'), 'Petunjuk Arah ke Kedai', 'maps_sticky');
+    /* Tombol WhatsApp tetap ada, tapi hanya untuk menghubungi kedai (bukan memesan) */
+    var WA_HREF = 'https://wa.me/6281298723887?text=' + encodeURIComponent('Halo Kopi Senja Teduh, saya mau bertanya.');
+    var heroWa = document.querySelector('[data-wa="hero"]'), stickyWa = document.querySelector('[data-wa="sticky"]');
+    var waIcon = heroWa && heroWa.querySelector('svg') ? heroWa.querySelector('svg').outerHTML : '';
+    function contactBtn(ev, cls) {
+      var a = document.createElement('a');
+      a.className = 'btn btn-wa ' + (cls || ''); a.href = WA_HREF; a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('data-track', ev); a.innerHTML = waIcon + 'Hubungi via WhatsApp';
+      return a;
+    }
+    if (heroWa) { var hc = contactBtn('wa_contact_hero', 'hero-wa'); var acts = heroWa.parentNode; acts.appendChild(hc); }
+    if (mapsEl && mapsEl.parentNode) mapsEl.parentNode.insertBefore(contactBtn('wa_contact_location'), mapsEl.nextSibling);
+    toMaps(heroWa, 'Petunjuk Arah', 'maps_hero');
+    if (stickyWa) {
+      stickyWa.removeAttribute('data-wa'); stickyWa.setAttribute('data-track', 'wa_contact_sticky');
+      stickyWa.href = WA_HREF; stickyWa.innerHTML = waIcon + 'Hubungi via WhatsApp';
+    }
     var promoBtn = document.querySelector('[data-wa="promo"]');
     if (promoBtn) { var pn = document.createElement('p'); pn.className = 'promo-note'; pn.textContent = 'Sebutkan promo ini saat memesan di kedai.'; promoBtn.replaceWith(pn); }
     var hint = document.querySelector('.menu-hint');
     if (hint) { var ad = hint.querySelector('.add'); if (ad) ad.remove(); hint.textContent = 'Tap menu untuk melihat foto dan deskripsinya.'; }
-    var sk = document.querySelector('.sticky'); if (sk) sk.setAttribute('aria-label', 'Petunjuk arah');
+    var sk = document.querySelector('.sticky'); if (sk) sk.setAttribute('aria-label', 'Hubungi via WhatsApp');
   })();
 
   var rows = {};

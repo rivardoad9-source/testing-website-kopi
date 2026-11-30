@@ -27,14 +27,14 @@ Halaman statis (`index.html` + `img/` + `fonts/`), tanpa build step. Isi: hero b
 
 ## Mode katalog dan mode pesan
 
-Bawaan sekarang adalah **mode katalog**, dipakai di semua paket Zemiz. Pelanggan scan QR di meja, melihat menu, foto, dan detail, lalu memesan di kasir. Tidak ada tombol tambah, keranjang, checkout, atau link WhatsApp. Tombol utama menjadi "Petunjuk Arah" (membuka Google Maps), kartu promo menampilkan "Sebutkan promo ini saat memesan di kedai", dan panel detail menu menampilkan "Tersedia di kedai".
+Bawaan sekarang adalah **mode katalog**, dipakai di semua paket Zemiz. Pelanggan scan QR di meja, melihat menu, foto, dan detail, lalu memesan di kasir. Tidak ada tombol tambah, keranjang, atau checkout. Tombol WhatsApp tetap ada tapi hanya untuk menghubungi kedai ("Hubungi via WhatsApp", pesan awal "saya mau bertanya"): di hero, di bagian Find Us, dan sebagai tombol melayang. Tombol utama hero menjadi "Petunjuk Arah" (membuka Google Maps), kartu promo menampilkan "Sebutkan promo ini saat memesan di kedai", dan panel detail menu menampilkan "Tersedia di kedai".
 
 1. Mode pesan (keranjang dan checkout WhatsApp) masih ada di kode untuk keperluan internal. Untuk mengaktifkannya, ubah `data-mode="katalog"` menjadi `data-mode="order"` di tag `<html>` pada `index.html`.
 2. Mode pesan tidak dijual di paket mana pun saat ini. Jangan dijanjikan ke klien.
 
 ## Tracking klik
 
-Event yang dikirim ke Vercel Web Analytics: klik tombol (`wa_hero`, `wa_sticky`, `wa_promo`, `wa_checkout`, `maps`, `instagram`, `tiktok`) dan alur belanja (`view_item`, `add_to_cart`, `open_cart`, `checkout`).
+Event yang dikirim ke Vercel Web Analytics: klik tombol (`wa_hero`, `wa_sticky`, `wa_promo`, `wa_checkout`, `wa_contact_hero`, `wa_contact_location`, `wa_contact_sticky`, `maps`, `instagram`, `tiktok`) dan alur belanja (`view_item`, `add_to_cart`, `open_cart`, `checkout`).
 
 1. Di dashboard project Vercel, buka tab Analytics, klik Enable.
 2. Di `index.html`, baris `<script defer src="/_vercel/insights/script.js">` di bagian bawah harus aktif (tanpa tanda komentar).
