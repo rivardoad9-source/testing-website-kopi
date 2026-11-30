@@ -23,7 +23,14 @@
       if (!el) return;
       e.preventDefault();
       // Sisakan ruang untuk navigasi atas yang menempel.
-      lenis.scrollTo(el, { offset: el.classList.contains('cat') ? -76 : (el.tagName === 'SECTION' ? -36 : 0), duration: 1.1 });
+      var offset = el.classList.contains('cat') ? -76 : (el.tagName === 'SECTION' ? -36 : 0);
+      // Mulai dan berhenti lembut; jarak jauh diberi waktu sedikit lebih lama.
+      var distance = Math.abs(el.getBoundingClientRect().top + offset);
+      lenis.scrollTo(el, {
+        offset: offset,
+        duration: Math.min(1.5, 0.7 + distance / 7000),
+        easing: function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+      });
       history.replaceState(null, '', id);
     });
   }
@@ -41,7 +48,8 @@
   if ('IntersectionObserver' in window && !reduce) {
     root.classList.add('split');
     var ho = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { e.target.classList.toggle('split-in', e.isIntersecting); });
+      // Cukup sekali, supaya judul tidak hilang saat pengunjung bolak-balik lewat navigasi.
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('split-in'); ho.unobserve(e.target); } });
     }, { threshold: 0.4 });
     heads.forEach(function (h) { ho.observe(h); });
   }

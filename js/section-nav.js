@@ -12,17 +12,40 @@
   });
   if (!items.length) return;
 
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var current = null;
   var pinned = null; // tombol yang baru diklik, dipertahankan sampai pengunjung menggulir sendiri
   var ticking = false;
 
+  var pill = document.createElement('span');
+  pill.className = 'navpill';
+  pill.setAttribute('aria-hidden', 'true');
+  nav.appendChild(pill);
+  nav.classList.add('has-pill');
+
+  // animate = false dipakai saat penempatan pertama atau saat ukuran layar berubah.
+  function place(animate) {
+    if (!current) return;
+    pill.style.transition = animate ? '' : 'none';
+    pill.style.top = current.offsetTop + 'px';
+    pill.style.height = current.offsetHeight + 'px';
+    pill.style.width = current.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + current.offsetLeft + 'px)';
+  }
+
+  function center(a, animate) {
+    nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: animate && !reduce ? 'smooth' : 'auto' });
+  }
+
   function setCurrent(a) {
     if (a === current) return;
+    var animate = current !== null;
     current = a;
     items.forEach(function (x) {
       if (x === a) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current');
     });
-    nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+    place(animate);
+    center(a, animate);
   }
 
   function update() {
@@ -53,6 +76,8 @@
   });
 
   window.addEventListener('scroll', request, { passive: true });
-  window.addEventListener('resize', request);
+  window.addEventListener('resize', function () { place(false); request(); });
+  // Lebar tombol berubah setelah font selesai dimuat.
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(false); });
   update();
 })();
