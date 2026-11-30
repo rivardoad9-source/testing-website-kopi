@@ -3,17 +3,23 @@
 <head>
 <meta charset="utf-8">
 <script>
-  /* Mode tampilan. order: ada keranjang dan pesan lewat WhatsApp (bawaan). katalog: menu dan info saja, tanpa fitur pesan.
-     Ganti bawaan lewat atribut data-mode di tag html, atau lihat contohnya dengan menambahkan ?mode=katalog di link. */
-  (function () { try { var m = new URLSearchParams(location.search).get('mode') || document.documentElement.getAttribute('data-mode'); if (m === 'katalog') document.documentElement.classList.add('mode-katalog'); } catch (e) {} })();
+  /* Mode tampilan. katalog (bawaan): menu dan info saja, tanpa fitur pesan. order: ada keranjang dan pesan lewat WhatsApp, hanya untuk internal.
+     Mode hanya diatur lewat atribut data-mode di tag html, tidak bisa diubah lewat link. */
+  (function () { try { var m = document.documentElement.getAttribute('data-mode'); if (m === 'katalog') document.documentElement.classList.add('mode-katalog'); } catch (e) {} })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kopi Senja Teduh</title>
-<meta name="description" content="Kopi Senja Teduh: slow coffee untuk sore yang pelan. Lihat menu, jam buka, lokasi, dan pesan lewat WhatsApp.">
+<meta name="description" content="Kopi Senja Teduh: slow coffee untuk sore yang pelan. Lihat menu, jam buka, dan lokasi.">
 <meta name="theme-color" content="#1E6FB8">
 <meta property="og:title" content="Kopi Senja Teduh">
-<meta property="og:description" content="Slow coffee, warm dusk. Pesan via WhatsApp, lihat menu dan jam buka.">
+<meta property="og:description" content="Slow coffee, warm dusk. Lihat menu, jam buka, dan lokasi.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://testing-website-kopi.vercel.app/">
+<meta property="og:image" content="https://testing-website-kopi.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Contoh website Kopi Senja Teduh, kedai fiktif">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E6FB8'/%3E%3Cpath d='M16 26h28v10a12 12 0 0 1-12 12h-4a12 12 0 0 1-12-12V26zm28 4h4a5 5 0 0 1 0 10h-4' fill='none' stroke='%23F4F9FF' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/calistoga.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -1078,7 +1084,7 @@
           </figure>
           <figure class="review">
             <div class="stars" aria-label="5 dari 5 bintang">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <blockquote>Pesan lewat WhatsApp, 10 menit kemudian sudah siap diambil. Praktis untuk yang berangkat kerja pagi.</blockquote>
+            <blockquote>Pesan di kasir, kopinya cepat jadi. Praktis untuk yang berangkat kerja pagi.</blockquote>
             <figcaption><span class="avatar" aria-hidden="true">B</span>Bima <small>Karyawan</small></figcaption>
           </figure>
           <figure class="review">
