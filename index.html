@@ -798,8 +798,7 @@
     .page { display: block; max-width: none; margin: 0; }
     .hero { position: relative; top: auto; height: auto; min-height: min(100vh, 900px); grid-column: auto; grid-row: auto; justify-content: flex-start; }
     .hero .wrap { max-width: 760px; padding: 96px 48px 0; }
-    .hero-actions { grid-template-columns: 1fr 1fr; max-width: 560px; }
-    .hero-actions .hero-wa { grid-column: 1 / -1; }
+    .hero-actions { grid-template-columns: 1fr; max-width: 340px; }
     .walkers { flex: 1 0 320px; min-height: 320px; }
     main .wrap, footer .wrap { max-width: 1120px; padding: 0 48px; }
     section:first-child { padding-top: 72px; }
@@ -856,6 +855,13 @@
   @media (min-width: 1024px) { .fchips { margin: 0 -48px; padding: 4px 48px 6px; flex-wrap: wrap; overflow: visible; } .msearch { max-width: 560px; } }
   @media (prefers-reduced-motion: reduce) { .fchip { transition: none; } }
 
+  /* Tombol WhatsApp kontak: minimalis, bukan ajakan utama */
+  .btn.wa-mini { --edge: transparent; width: auto; min-height: 44px; padding: 0 18px; gap: 8px; justify-self: center; justify-content: center; background: transparent; color: #1E7B41; border: 1.5px solid rgba(30,123,65,.4); box-shadow: none; font-size: 15px; font-weight: 600; }
+  .btn.wa-mini svg { width: 18px; height: 18px; }
+  .btn.wa-mini::after { display: none; }
+  .btn.wa-mini:hover { background: rgba(30,123,65,.08); color: #166333; }
+  .btn.wa-mini:active { transform: scale(.97); }
+  .hero-actions .wa-mini { grid-column: 1 / -1; }
   .loc-wa { margin-top: 12px; }
   /* ===== TikTok: kartu video vertikal ===== */
   .tt-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 auto 20px; max-width: 560px; text-decoration: none; }

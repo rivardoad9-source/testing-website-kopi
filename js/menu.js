@@ -223,9 +223,9 @@
       a.setAttribute('data-track', ev); a.innerHTML = waIcon + 'Hubungi via WhatsApp';
       return a;
     }
-    if (heroWa) { var hc = contactBtn('wa_contact_hero', 'hero-wa'); var acts = heroWa.parentNode; acts.appendChild(hc); }
-    if (mapsEl && mapsEl.parentNode) mapsEl.parentNode.insertBefore(contactBtn('wa_contact_location', 'btn-block loc-wa'), mapsEl.nextSibling);
-    toMaps(heroWa, 'Petunjuk Arah', 'maps_hero');
+    if (heroWa) { var hc = contactBtn('wa_contact_hero', 'wa-mini hero-wa'); var acts = heroWa.parentNode; acts.appendChild(hc); }
+    if (mapsEl && mapsEl.parentNode) mapsEl.parentNode.insertBefore(contactBtn('wa_contact_location', 'wa-mini loc-wa'), mapsEl.nextSibling);
+    if (heroWa) heroWa.remove(); /* Petunjuk arah sudah ada di chip lokasi dan section Find Us */
     if (stickyWa) {
       stickyWa.removeAttribute('data-wa'); stickyWa.setAttribute('data-track', 'wa_contact_sticky');
       stickyWa.href = WA_HREF; stickyWa.innerHTML = waIcon + 'Hubungi via WhatsApp';
