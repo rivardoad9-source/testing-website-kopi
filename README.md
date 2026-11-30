@@ -18,6 +18,7 @@ Halaman statis (`index.html` + `js/` + `img/` + `fonts/`), tanpa build step. Isi
 | Alamat | `Jl. Contoh Senja` dan `Kecamatan Teduh` |
 | Peta | komentar `Placeholder peta`, ganti SVG dengan iframe embed Google Maps |
 | Link Maps | `maps/search/?api=1&query=` |
+| Pesan online | link merchant GoFood di `<section id="order">` (`href` tombol "Pesan lewat GoFood"). Saat ini masih link beranda GoFood, ganti dengan link merchant kedai |
 | Instagram | `kopisenjateduh` |
 | TikTok | `tiktok.com/@kopisenjateduh` dan `@kopisenjateduh` di section `<!-- TIKTOK -->`. Hapus section itu bila kedai tidak punya TikTok |
 | Foto Instagram | 3 tile persegi 600x600 di `img/ig-*.webp`, format WebP |
