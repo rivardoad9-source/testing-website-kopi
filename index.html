@@ -732,6 +732,97 @@
     .magnet, .magnet:hover, .magnet:active { transform: none; }
     .toast { transition: opacity .2s ease; }
   }
+
+  /* ===== Coretan tangan ===== */
+  .w { padding-bottom: .34em; margin-bottom: -.34em; }
+  .split .w > span { transform: translateY(140%); }
+  .scribble { position: relative; display: inline-block; }
+  .scr { position: absolute; left: -3%; width: 106%; bottom: -.2em; height: .32em; overflow: visible; pointer-events: none; }
+  .scr path { fill: none; stroke: #3B9BE8; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1;
+    transition: stroke-dashoffset .9s cubic-bezier(.6,0,.2,1) .45s; }
+  .split-in .scr path, .drawn .scr path { stroke-dashoffset: 0; }
+  .hero h1 .scr { bottom: -.12em; height: .28em; }
+  .hero h1 .scr path { stroke: #3B9BE8; stroke-width: 3.6; transition-delay: 0s; transition-duration: 1.1s; }
+  .promo .scr path { stroke: #7CC4FA; }
+
+  /* ===== Galeri ===== */
+  #gallery { overflow: hidden; }
+  .gallery { position: relative; padding: 10px 0 28px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+  .g-track { display: flex; align-items: flex-end; list-style: none; margin: 0; padding: 0; width: max-content; }
+  .g-track li { margin-right: 14px; flex: none; }
+  .gallery.marquee .g-track { animation: marquee 55s linear infinite; }
+  .gallery.marquee:hover .g-track, .gallery.marquee:focus-within .g-track, .gallery.marquee:active .g-track, .gallery.marquee.touching .g-track { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .g-item { display: block; width: 190px; height: 238px; padding: 0; border: 0; border-radius: 20px; overflow: hidden; cursor: zoom-in; background: #E3EFFA;
+    box-shadow: 0 10px 24px rgba(15,59,102,.14); transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; }
+  .g-item.tall { width: 230px; height: 288px; }
+  .g-item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .g-item:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: 0 20px 40px rgba(15,59,102,.22); }
+  .g-item:hover img { transform: scale(1.08); }
+  .g-item:focus-visible { outline: 3px solid #1E6FB8; outline-offset: 4px; }
+
+  /* ===== Lightbox ===== */
+  .lb { padding: 0; border: 0; margin: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: 100vw; max-height: 100vh; max-height: 100dvh; background: transparent; overflow: hidden; }
+  .lb[open] { display: grid; place-items: center; }
+  .lb::backdrop { background: rgba(8,28,52,.9); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: fade .25s ease both; }
+  .lb.closing { animation: fade .2s ease reverse both; }
+  .lb-fig { margin: 0; width: min(88vw, 520px); }
+  .lb-fig img { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; border-radius: 22px; box-shadow: 0 30px 60px rgba(0,0,0,.4); animation: lb-in .4s cubic-bezier(.2,1.1,.3,1) both; }
+  @keyframes lb-in { from { opacity: 0; transform: scale(.9); } }
+  .lb-fig img.slide-l { animation: lb-l .35s cubic-bezier(.2,.8,.2,1) both; }
+  .lb-fig img.slide-r { animation: lb-r .35s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes lb-l { from { opacity: 0; transform: translateX(50px); } }
+  @keyframes lb-r { from { opacity: 0; transform: translateX(-50px); } }
+  .lb-btn { position: fixed; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; border: 1px solid rgba(255,255,255,.28);
+    background: rgba(255,255,255,.12); color: #FFFFFF; cursor: pointer; transition: background-color .2s ease, transform .15s ease; }
+  .lb-btn:hover { background: rgba(255,255,255,.24); }
+  .lb-btn:active { transform: scale(.94); }
+  .lb-btn svg { width: 22px; height: 22px; }
+  .lb-prev { left: 14px; top: 50%; margin-top: -24px; }
+  .lb-next { right: 14px; top: 50%; margin-top: -24px; }
+  .lb-close { right: 14px; top: calc(14px + env(safe-area-inset-top)); }
+  .lb-count { position: fixed; left: 0; right: 0; bottom: calc(18px + env(safe-area-inset-bottom)); text-align: center; color: rgba(255,255,255,.85); font-weight: 600; font-size: 14px; }
+
+  /* ===== Desktop: halaman tergulir biasa ===== */
+  @media (min-width: 1024px) {
+    .page { display: block; max-width: none; margin: 0; }
+    .hero { position: relative; top: auto; height: auto; min-height: min(100vh, 900px); grid-column: auto; grid-row: auto; justify-content: flex-start; }
+    .hero .wrap { max-width: 760px; padding: 96px 48px 0; }
+    .hero-actions { grid-template-columns: 1fr 1fr; max-width: 560px; }
+    .walkers { flex: 1 0 320px; min-height: 320px; }
+    main .wrap, footer .wrap { max-width: 1120px; padding: 0 48px; }
+    section:first-child { padding-top: 72px; }
+    .chips { margin: 0 -48px 8px; padding: 12px 48px; }
+    .items { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .reviews { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); }
+    .banner { aspect-ratio: 21 / 8; }
+    .promo { padding: 36px 40px; }
+    .promo .btn { max-width: 380px; }
+    main { display: grid; grid-template-columns: 1fr 1fr; }
+    main > section { grid-column: 1 / -1; min-width: 0; }
+    main > #hours { grid-column: 1; }
+    main > #location { grid-column: 2; }
+    #hours .wrap { max-width: 560px; margin: 0 0 0 auto; padding: 0 16px 0 48px; }
+    #location .wrap { max-width: 560px; margin: 0 auto 0 0; padding: 0 48px 0 16px; }
+    .sec-head h2 { font-size: 44px; }
+    .sec-head p { font-size: 17px; max-width: 62ch; }
+    .g-item { width: 250px; height: 312px; }
+    .g-item.tall { width: 300px; height: 375px; }
+    .sticky { left: 0; right: 0; width: auto; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(238,246,253,0), rgba(238,246,253,.92) 40%); }
+    .sticky .btn-wa { display: flex; }
+    .sticky:not(.show) { transform: translateY(130%); }
+    .sticky.show { transform: none; }
+    body { padding-bottom: 96px; }
+  }
+  @media (min-width: 1440px) { .page { grid-template-columns: none; } .sticky { width: auto; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scr path { transition: none; stroke-dashoffset: 0; }
+    .gallery { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+    .g-track { padding: 0 16px; }
+    .g-item, .g-item img, .lb-fig img { transition: none; animation: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -742,7 +833,7 @@
     <div class="sky" aria-hidden="true"><span class="cloud k1"></span><span class="cloud k2"></span><span class="cloud k3"></span><span class="sun-glow"></span></div>
     <div class="wrap">
       <p class="eyebrow">Coffee &amp; Kitchen</p>
-      <h1>Kopi Senja Teduh</h1>
+      <h1>Kopi Senja <span class="scribble" data-draw>Teduh</span></h1>
       <p class="tagline">Slow coffee, warm dusk.</p>
       <p class="hero-sub">Kopi hangat untuk sore yang pelan. Mampir, duduk, tidak perlu buru-buru.</p>
 
@@ -770,7 +861,7 @@
       <div class="wrap">
         <div class="promo" data-days="1,2,3,4" data-start="14" data-end="17">
           <p class="promo-tag">This Week's Special</p>
-          <h2 id="promo-title">Senja Hour</h2>
+          <h2 id="promo-title" data-scribble="Hour">Senja Hour</h2>
           <p class="promo-desc">2 gelas Kopi Senja cuma <strong>Rp 40.000</strong> <s>Rp 48.000</s>. Berlaku Senin sampai Kamis, jam 14.00 sampai 17.00.</p>
           <p class="promo-live" id="promo-live" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="promo-text">Senin sampai Kamis, 14.00 sampai 17.00</span></p>
           <a data-wa="promo" data-track="wa_promo" class="btn btn-light btn-block" href="https://wa.me/6281298723887" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/></svg>Ambil Promo via WhatsApp</a>
@@ -782,7 +873,7 @@
     <section id="menu" aria-labelledby="menu-title">
       <div class="wrap">
         <div class="sec-head">
-          <h2 id="menu-title">Menu</h2>
+          <h2 id="menu-title" data-scribble="Menu">Menu</h2>
           <p>Harga dalam Rupiah. Semua minuman bisa panas atau dingin, tinggal bilang saat memesan.</p>
         </div>
 
@@ -831,7 +922,7 @@
     <section id="reviews" aria-labelledby="rev-title">
       <div class="wrap">
         <div class="sec-head">
-          <h2 id="rev-title">What People Say</h2>
+          <h2 id="rev-title" data-scribble="Say">What People Say</h2>
           <p class="rating"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>4,8</strong> dari 5 &middot; 120+ ulasan</p>
         </div>
         <div class="reviews" tabindex="0" aria-label="Ulasan pelanggan, geser untuk melihat lainnya">
@@ -851,6 +942,29 @@
             <figcaption><span class="avatar" aria-hidden="true">S</span>Sari <small>Pencinta kopi</small></figcaption>
           </figure>
         </div>
+      </div>
+    </section>
+
+    <!-- GALERI -->
+    <section id="gallery" aria-labelledby="gal-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="gal-title" data-scribble="Café">Inside the Café</h2>
+          <p>Suasana yang menunggu kamu: meja dekat jendela, barista yang ramah, dan obrolan panjang. Tap foto untuk memperbesar.</p>
+        </div>
+      </div>
+      <div class="gallery" tabindex="0" aria-label="Galeri foto suasana kafe">
+        <ul class="g-track">
+            <li><button type="button" class="g-item tall" data-i="0" aria-label="Lihat foto: Interior kafe dengan rak kayu dan mesin espresso"><img src="img/gallery/g1.webp" alt="Interior kafe dengan rak kayu dan mesin espresso" width="560" height="700" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" class="g-item" data-i="1" aria-label="Lihat foto: Barista menyeduh kopi manual"><img src="img/gallery/g2.webp" alt="Barista menyeduh kopi manual" width="560" height="700" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" class="g-item tall" data-i="2" aria-label="Lihat foto: Ruang duduk kafe dengan dinding kuning"><img src="img/gallery/g3.webp" alt="Ruang duduk kafe dengan dinding kuning" width="560" height="700" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" class="g-item" data-i="3" aria-label="Lihat foto: Dua sahabat mengobrol sambil minum kopi"><img src="img/gallery/g4.webp" alt="Dua sahabat mengobrol sambil minum kopi" width="560" height="700" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" class="g-item tall" data-i="4" aria-label="Lihat foto: Barista menuang susu ke cangkir"><img src="img/gallery/g5.webp" alt="Barista menuang susu ke cangkir" width="560" height="700" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" class="g-item" data-i="5" aria-label="Lihat foto: Meja kafe dekat jendela saat sore"><img src="img/gallery/g6.webp" alt="Meja kafe dekat jendela saat sore" width="560" height="700" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" class="g-item tall" data-i="6" aria-label="Lihat foto: Barista tersenyum di balik meja bar"><img src="img/gallery/g7.webp" alt="Barista tersenyum di balik meja bar" width="560" height="700" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" class="g-item" data-i="7" aria-label="Lihat foto: Teman-teman bersantai di kafe"><img src="img/gallery/g8.webp" alt="Teman-teman bersantai di kafe" width="560" height="700" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" class="g-item tall" data-i="8" aria-label="Lihat foto: Sudut kafe dengan lampu rotan"><img src="img/gallery/g9.webp" alt="Sudut kafe dengan lampu rotan" width="560" height="700" loading="lazy" decoding="async"></button></li>
+        </ul>
       </div>
     </section>
 
@@ -935,7 +1049,7 @@
   </main>
 
   <footer>
-    <div class="wrap"><p>&copy; <span id="year">2026</span> Kopi Senja Teduh. Kedai fiktif untuk demo.</p><details class="credits"><summary>Kredit foto</summary><p>Foto produk dari Pexels (Pexels License): <a href="https://www.pexels.com/photo/38519299/" target="_blank" rel="noopener">Kopi Senja</a> · <a href="https://www.pexels.com/photo/12821519/" target="_blank" rel="noopener">Americano</a> · <a href="https://www.pexels.com/photo/36851643/" target="_blank" rel="noopener">Flat White</a> · <a href="https://www.pexels.com/photo/35865041/" target="_blank" rel="noopener">V60 Manual Brew</a> · <a href="https://www.pexels.com/photo/33792901/" target="_blank" rel="noopener">Matcha Latte</a> · <a href="https://www.pexels.com/photo/14704654/" target="_blank" rel="noopener">Teduh Chocolate</a> · <a href="https://www.pexels.com/photo/13377433/" target="_blank" rel="noopener">Spiced Tea Tarik</a> · <a href="https://www.pexels.com/photo/16976656/" target="_blank" rel="noopener">Lemongrass Soda</a> · <a href="https://www.pexels.com/photo/6966407/" target="_blank" rel="noopener">Choco Cheese Toast</a> · <a href="https://www.pexels.com/photo/32938735/" target="_blank" rel="noopener">Nasi Goreng Kampung</a> · <a href="https://www.pexels.com/photo/35215476/" target="_blank" rel="noopener">Honey Banana Fritters</a> · <a href="https://www.pexels.com/photo/36405063/" target="_blank" rel="noopener">Almond Croissant</a>. Foto suasana: Unsplash via Wikimedia Commons (CC0).</p></details></div>
+    <div class="wrap"><p>&copy; <span id="year">2026</span> Kopi Senja Teduh. Kedai fiktif untuk demo.</p><details class="credits"><summary>Kredit foto</summary><p>Foto produk dari Pexels (Pexels License): <a href="https://www.pexels.com/photo/38519299/" target="_blank" rel="noopener">Kopi Senja</a> · <a href="https://www.pexels.com/photo/12821519/" target="_blank" rel="noopener">Americano</a> · <a href="https://www.pexels.com/photo/36851643/" target="_blank" rel="noopener">Flat White</a> · <a href="https://www.pexels.com/photo/35865041/" target="_blank" rel="noopener">V60 Manual Brew</a> · <a href="https://www.pexels.com/photo/33792901/" target="_blank" rel="noopener">Matcha Latte</a> · <a href="https://www.pexels.com/photo/14704654/" target="_blank" rel="noopener">Teduh Chocolate</a> · <a href="https://www.pexels.com/photo/13377433/" target="_blank" rel="noopener">Spiced Tea Tarik</a> · <a href="https://www.pexels.com/photo/16976656/" target="_blank" rel="noopener">Lemongrass Soda</a> · <a href="https://www.pexels.com/photo/6966407/" target="_blank" rel="noopener">Choco Cheese Toast</a> · <a href="https://www.pexels.com/photo/32938735/" target="_blank" rel="noopener">Nasi Goreng Kampung</a> · <a href="https://www.pexels.com/photo/35215476/" target="_blank" rel="noopener">Honey Banana Fritters</a> · <a href="https://www.pexels.com/photo/36405063/" target="_blank" rel="noopener">Almond Croissant</a>. Foto galeri dari Pexels: <a href="https://www.pexels.com/photo/34094297/" target="_blank" rel="noopener">1</a> · <a href="https://www.pexels.com/photo/10497545/" target="_blank" rel="noopener">2</a> · <a href="https://www.pexels.com/photo/35419307/" target="_blank" rel="noopener">3</a> · <a href="https://www.pexels.com/photo/6457517/" target="_blank" rel="noopener">4</a> · <a href="https://www.pexels.com/photo/16139714/" target="_blank" rel="noopener">5</a> · <a href="https://www.pexels.com/photo/40408102/" target="_blank" rel="noopener">6</a> · <a href="https://www.pexels.com/photo/31713057/" target="_blank" rel="noopener">7</a> · <a href="https://www.pexels.com/photo/36729758/" target="_blank" rel="noopener">8</a> · <a href="https://www.pexels.com/photo/34017416/" target="_blank" rel="noopener">9</a>. Foto suasana lain: Unsplash via Wikimedia Commons (CC0).</p></details></div>
   </footer>
 
   <!-- STICKY WHATSAPP -->
@@ -972,6 +1086,15 @@
         </div>
       </div>
     </div>
+  </dialog>
+
+  <!-- LIGHTBOX GALERI -->
+  <dialog id="lightbox" class="lb" aria-label="Foto galeri">
+    <figure class="lb-fig"><img id="lb-img" alt=""></figure>
+    <button type="button" class="lb-btn lb-prev" aria-label="Foto sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button type="button" class="lb-btn lb-next" aria-label="Foto berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button type="button" class="lb-btn lb-close" aria-label="Tutup foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p class="lb-count" id="lb-count"></p>
   </dialog>
 
   <!-- KERANJANG -->
@@ -1092,7 +1215,7 @@
     // Fade in saat masuk layar, fade out saat keluar.
     if ('IntersectionObserver' in window) {
       document.documentElement.classList.add('js');
-      var targets = document.querySelectorAll('.promo, .review, .banner, .sec-head,.chips, .menu-hint, .cat h3, .items li, #hours .card, .map, .addr, #location .btn, #instagram .card');
+      var targets = document.querySelectorAll('.promo, .review, .banner, #gallery .sec-head, .sec-head,.chips, .menu-hint, .cat h3, .items li, #hours .card, .map, .addr, #location .btn, #instagram .card');
       document.querySelectorAll('.items').forEach(function (ul) {
         ul.querySelectorAll('li').forEach(function (li, i) { li.style.setProperty('--d', (i * 0.035) + 's'); });
       });

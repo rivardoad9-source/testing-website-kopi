@@ -423,6 +423,75 @@
     track('checkout', { items: String(count) });
   });
 
+  /* ---------- Coretan tangan di bawah kata ---------- */
+  var SCRIBBLE = '<svg class="scr" viewBox="0 0 223 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1.1 10.4C39.8 5 75.9 2.7 114.9 2c28.8-.5 60.8-1.7 89.3 1.3 5.7.3 10.9 1.3 17.3 2.4"/></svg>';
+  document.querySelectorAll('h2[data-scribble]').forEach(function (h) {
+    var word = h.dataset.scribble;
+    var spans = h.querySelectorAll('.w > span');
+    var target = null;
+    spans.forEach(function (sp) { if (sp.textContent === word) target = sp; });
+    if (!target) {
+      // judul belum dipecah per kata
+      h.innerHTML = h.innerHTML.replace(word, '<span class="scribble">' + word + '</span>');
+      target = h.querySelector('.scribble');
+    } else target.classList.add('scribble');
+    target.insertAdjacentHTML('beforeend', SCRIBBLE);
+  });
+  var heroScr = document.querySelector('.scribble[data-draw]');
+  if (heroScr) {
+    heroScr.insertAdjacentHTML('beforeend', SCRIBBLE);
+    setTimeout(function () { heroScr.classList.add('drawn'); }, reduce ? 0 : 900);
+  }
+  if (reduce || !('IntersectionObserver' in window)) document.querySelectorAll('.scribble').forEach(function (x) { x.classList.add('drawn'); });
+
+  /* ---------- Galeri: marquee + lightbox ---------- */
+  var gal = document.querySelector('.gallery');
+  if (gal) {
+    var gTrack = gal.querySelector('.g-track');
+    var originals = Array.prototype.slice.call(gTrack.children);
+    originals.forEach(function (b) { skeleton(b.querySelector('.g-item')); });
+    if (!reduce) {
+      originals.forEach(function (li) {
+        var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true');
+        c.querySelector('button').tabIndex = -1;
+        gTrack.appendChild(c); skeleton(c.querySelector('.g-item'));
+      });
+      gal.classList.add('marquee');
+      var tt; gal.addEventListener('touchstart', function () { clearTimeout(tt); gal.classList.add('touching'); }, { passive: true });
+      gal.addEventListener('touchend', function () { tt = setTimeout(function () { gal.classList.remove('touching'); }, 1500); }, { passive: true });
+    }
+    var shots = originals.map(function (li) { var im = li.querySelector('img'); return { src: im.getAttribute('src'), alt: im.alt }; });
+    var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbCount = document.getElementById('lb-count'), cur = 0, lbOpener = null;
+    function show(i, dir) {
+      cur = (i + shots.length) % shots.length;
+      lbImg.classList.remove('slide-l', 'slide-r'); void lbImg.offsetWidth;
+      lbImg.src = shots[cur].src; lbImg.alt = shots[cur].alt;
+      if (dir && !reduce) lbImg.classList.add(dir > 0 ? 'slide-l' : 'slide-r');
+      lbCount.textContent = (cur + 1) + ' / ' + shots.length;
+    }
+    gTrack.addEventListener('click', function (e) {
+      var b = e.target.closest('.g-item'); if (!b) return;
+      lbOpener = b; show(+b.dataset.i);
+      if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
+      root.classList.add('sheet-open'); lockScroll(true); track('open_gallery');
+    });
+    function closeLb() {
+      if (!lb.open) return;
+      lb.classList.add('closing');
+      setTimeout(function () { lb.classList.remove('closing'); if (lb.close) lb.close(); else lb.removeAttribute('open'); }, reduce ? 0 : 200);
+    }
+    lb.addEventListener('close', function () { root.classList.remove('sheet-open'); lockScroll(false); if (lbOpener) lbOpener.focus(); });
+    lb.addEventListener('cancel', function (e) { e.preventDefault(); closeLb(); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    lb.querySelector('.lb-close').addEventListener('click', closeLb);
+    lb.querySelector('.lb-prev').addEventListener('click', function () { show(cur - 1, -1); });
+    lb.querySelector('.lb-next').addEventListener('click', function () { show(cur + 1, 1); });
+    lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') show(cur + 1, 1); if (e.key === 'ArrowLeft') show(cur - 1, -1); });
+    var sx = null;
+    lb.addEventListener('pointerdown', function (e) { sx = e.clientX; });
+    lb.addEventListener('pointerup', function (e) { if (sx === null) return; var dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
+  }
+
   render();
   window.__kst = { state: state, lenis: lenis };
 })();
