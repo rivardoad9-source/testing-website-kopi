@@ -904,10 +904,10 @@
   .lap-sig { animation: wlap 2.4s ease-in-out infinite; }
   @keyframes wlap { 50% { opacity: .35; } }
   .wifi-side { align-self: center; }
-  .wifi-info { margin: 0; display: grid; gap: 10px; }
+  .wifi-info { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
   .wifi-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 14px; background: var(--bg-soft); }
-  .wifi-row dt { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .wifi-row dd { margin: 2px 0 0; font-size: 20px; font-weight: 700; color: var(--primary-dark); word-break: break-all; user-select: all; }
+  .wifi-lbl { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .wifi-val { display: block; margin: 2px 0 0; font-size: 20px; font-weight: 700; color: var(--primary-dark); word-break: break-all; user-select: all; }
   .wifi-copy { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #9CC3E6; background: #fff; color: var(--primary-dark); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background-color .2s ease, transform .2s ease; }
   .wifi-copy svg { width: 16px; height: 16px; }
   .wifi-copy:hover { background: #EEF6FD; }
@@ -1249,10 +1249,10 @@
             </div>
           </div>
           <div class="wifi-side">
-            <dl class="wifi-info">
-              <div class="wifi-row"><div><dt>Jaringan</dt><dd id="wifi-ssid">KopiSenjaTeduh</dd></div><button type="button" class="wifi-copy" data-copy="ssid" aria-label="Salin nama jaringan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Salin</span></button></div>
-              <div class="wifi-row"><div><dt>Password</dt><dd id="wifi-pass">senja2026</dd></div><button type="button" class="wifi-copy" data-copy="pass" aria-label="Salin password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Salin</span></button></div>
-            </dl>
+            <ul class="wifi-info">
+              <li class="wifi-row"><div><span class="wifi-lbl">Jaringan</span><strong class="wifi-val" id="wifi-ssid">KopiSenjaTeduh</strong></div><button type="button" class="wifi-copy" data-copy="ssid" aria-label="Salin nama jaringan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Salin</span></button></li>
+              <li class="wifi-row"><div><span class="wifi-lbl">Password</span><strong class="wifi-val" id="wifi-pass">senja2026</strong></div><button type="button" class="wifi-copy" data-copy="pass" aria-label="Salin password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Salin</span></button></li>
+            </ul>
             <p class="wifi-note">Huruf kecil semua. Kalau tidak bisa tersambung, tanya barista di kasir.</p>
           </div>
         </div>
