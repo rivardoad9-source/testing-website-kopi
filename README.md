@@ -2,7 +2,7 @@
 
 Landing page mobile first untuk kedai fiktif **Kopi Senja Teduh**, dipakai sebagai pengganti Linktree di bio Instagram.
 
-Halaman statis (`index.html` + `js/` + `img/` + `fonts/`), tanpa build step. Isi: hero biru muda dengan kerumunan berjalan dan deretan pohon di horizon (`js/walkers.js`) dan status buka live, promo dengan hitung mundur, menu 3 kategori (24 menu) dengan pencarian, filter, dan panel detail dan keranjang (`js/menu.js`, nonaktif di mode katalog bawaan) yang checkout ke WhatsApp, ulasan, jam buka, lokasi, Wi-Fi interaktif (tap pengunjung atau cangkir kopinya, lalu dia menjawab), Instagram, TikTok, dan tombol WhatsApp sticky. Di desktop halaman tergulir biasa: hero penuh, menu dua kolom, ulasan tiga kolom, jam buka dan lokasi berdampingan.
+Halaman statis (`index.html` + `js/` + `img/` + `fonts/`), tanpa build step. Isi: hero biru muda dengan kerumunan berjalan dan deretan pohon di horizon (`js/walkers.js`) dan status buka live, promo dengan hitung mundur, menu 3 kategori (24 menu) dengan pencarian, filter, dan panel detail dan keranjang (`js/menu.js`, nonaktif di mode katalog bawaan) yang checkout ke WhatsApp, ulasan, jam buka, lokasi, Instagram, TikTok, dan tombol WhatsApp sticky. Di desktop halaman tergulir biasa: hero penuh, menu dua kolom, ulasan tiga kolom, jam buka dan lokasi berdampingan.
 
 ## Ganti konten sebelum dipakai untuk bisnis nyata
 
@@ -11,7 +11,6 @@ Halaman statis (`index.html` + `js/` + `img/` + `fonts/`), tanpa build step. Isi
 | Nomor WhatsApp | `6281298723887` (format 62 tanpa angka 0 di depan, ada di beberapa tempat) |
 | Menu dan harga | `data-item` dan `data-price` di tiap item, plus teks nama, deskripsi, dan harga |
 | Label filter per menu | atribut `data-attr` di tiap item (`panas`, `dingin`, `manis`, `pedas`). Label Best Seller otomatis dari `<span class="badge">` |
-| Wi-Fi | `data-ssid` dan `data-pass` di `<section id="wifi">`. Dialog pengunjung ada di `js/wifi.js` (array `LINES`) |
 | Best seller | `<span class="badge">Best Seller</span>` |
 | Promo | section `<!-- PROMO`: teks, harga, `data-days` (0 Minggu sampai 6 Sabtu), `data-start` dan `data-end` (jam), dan pesan `promo:` di script |
 | Ulasan | section `<!-- REVIEWS`: isinya **contoh**, ganti dengan ulasan asli pelanggan (dengan izin) dan rating asli |

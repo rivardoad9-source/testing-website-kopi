@@ -857,66 +857,6 @@
   @media (prefers-reduced-motion: reduce) { .fchip { transition: none; } }
 
   .loc-wa { margin-top: 12px; }
-  /* ===== Wi-Fi interaktif ===== */
-  .wifi { padding: 18px; display: grid; gap: 18px; overflow: hidden; }
-  .wifi-chat { position: relative; margin-bottom: 14px; padding: 12px 16px 14px; border-radius: 18px; background: #EAF4FE; border: 1.5px solid var(--border); }
-  .wifi-chat::after { content: ""; position: absolute; left: 34%; bottom: -9px; width: 16px; height: 16px; background: #EAF4FE; border-right: 1.5px solid var(--border); border-bottom: 1.5px solid var(--border); transform: rotate(45deg); }
-  .wifi-chat .who { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }
-  .wifi-sig { width: 20px; height: 20px; }
-  .wifi-sig .arc { opacity: .28; transition: opacity .25s ease; }
-  .wifi-sig.on .a1 { opacity: 1; } .wifi-sig.on .a2 { opacity: 1; transition-delay: .12s; } .wifi-sig.on .a3 { opacity: 1; transition-delay: .24s; }
-  .wifi-text { margin: 0; min-height: 4.6em; font-size: 17px; line-height: 1.5; white-space: pre-wrap; color: var(--fg); }
-  .wifi-text .ch { visibility: hidden; }
-  .wifi-text .ch.on { visibility: visible; }
-  .wifi-text b { color: var(--primary-dark); }
-  .wifi-text i { color: var(--muted); }
-  .wifi-chat.pop { animation: wpop .35s cubic-bezier(.2,.9,.3,1.3); }
-  @keyframes wpop { from { transform: scale(.96); } to { transform: none; } }
-  .wifi-stage { position: relative; border-radius: 16px; overflow: hidden; }
-  .wifi-svg { display: block; width: 100%; height: auto; }
-  .wifi-hit { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 18px; -webkit-tap-highlight-color: transparent; }
-  .wifi-hit:focus-visible { outline: 3px solid rgba(43,132,208,.7); outline-offset: 2px; }
-  .wifi-hit.person { left: 26.5%; top: 24%; width: 25%; height: 50%; }
-  .wifi-hit.cup { left: 70%; top: 40%; width: 17.5%; height: 33%; }
-  .wifi-hint { position: absolute; left: 24%; top: 3%; padding: 5px 11px; border-radius: 999px; background: var(--primary-dark); color: #fff; font-size: 13px; font-weight: 700; pointer-events: none; animation: whint 1.6s ease-in-out infinite; transition: opacity .3s ease; }
-  .wifi-hint::after { content: ""; position: absolute; left: 22px; bottom: -4px; width: 9px; height: 9px; background: var(--primary-dark); transform: rotate(45deg); }
-  .wifi-hint.gone { opacity: 0; animation: none; }
-  @keyframes whint { 50% { transform: translateY(-4px); } }
-  .p-body { animation: wbob 3.2s ease-in-out infinite; transform-box: view-box; }
-  @keyframes wbob { 50% { transform: translateY(-2px); } }
-  .p-arm { transform-origin: 184px 134px; }
-  .wifi-stage.sip .p-arm { animation: wsip 1.1s ease-in-out; }
-  @keyframes wsip { 0%, 100% { transform: rotate(0); } 35%, 70% { transform: rotate(-30deg); } }
-  .eye { transform-box: fill-box; transform-origin: center; animation: wblink 4.5s infinite; }
-  @keyframes wblink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
-  .m-open { opacity: 0; }
-  .wifi-stage.talk .m-open { animation: wtalk .24s steps(1) infinite alternate; }
-  .wifi-stage.talk .m-closed { animation: wtalk2 .24s steps(1) infinite alternate; }
-  @keyframes wtalk { from { opacity: 1; } to { opacity: 0; } }
-  @keyframes wtalk2 { from { opacity: 0; } to { opacity: 1; } }
-  .steam { opacity: 0; animation: wsteam 3s ease-in-out infinite; }
-  .steam.s2 { animation-delay: .9s; } .steam.s3 { animation-delay: 1.8s; }
-  @keyframes wsteam { 0% { opacity: 0; transform: translateY(6px); } 40% { opacity: .85; } 100% { opacity: 0; transform: translateY(-12px); } }
-  .t-cup { transform-origin: 330px 170px; }
-  .wifi-stage.wob .t-cup { animation: wwob .7s ease; }
-  .wifi-stage.wob .t-cup .steam { animation-duration: 1.1s; }
-  @keyframes wwob { 20% { transform: rotate(-5deg); } 50% { transform: rotate(4deg); } 80% { transform: rotate(-2deg); } }
-  .lap-sig { animation: wlap 2.4s ease-in-out infinite; }
-  @keyframes wlap { 50% { opacity: .35; } }
-  .wifi-side { align-self: center; }
-  .wifi-info { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-  .wifi-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 14px; background: var(--bg-soft); }
-  .wifi-lbl { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .wifi-val { display: block; margin: 2px 0 0; font-size: 20px; font-weight: 700; color: var(--primary-dark); word-break: break-all; user-select: all; }
-  .wifi-copy { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #9CC3E6; background: #fff; color: var(--primary-dark); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background-color .2s ease, transform .2s ease; }
-  .wifi-copy svg { width: 16px; height: 16px; }
-  .wifi-copy:hover { background: #EEF6FD; }
-  .wifi-copy:active { transform: scale(.96); }
-  .wifi-copy.done { background: var(--primary-dark); color: #fff; border-color: var(--primary-dark); }
-  .wifi-note { margin: 12px 2px 0; font-size: 14px; color: var(--muted); }
-  @media (min-width: 1024px) { .wifi { grid-template-columns: 1.25fr 1fr; gap: 36px; padding: 28px; align-items: center; } .wifi-text { font-size: 18px; } }
-  @media (prefers-reduced-motion: reduce) { .p-body, .eye, .steam, .lap-sig, .wifi-hint, .wifi-chat.pop { animation: none !important; } .steam { opacity: .6; } .wifi-stage.sip .p-arm, .wifi-stage.wob .t-cup { animation: none !important; } }
-
   /* ===== TikTok: kartu video vertikal ===== */
   .tt-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 auto 20px; max-width: 560px; text-decoration: none; }
   .tt-tile { position: relative; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #0F3B66; display: block; isolation: isolate; }
@@ -1192,73 +1132,6 @@
     </section>
 
 
-    <!-- WIFI: ganti data-ssid dan data-pass dengan Wi-Fi kedai -->
-    <section id="wifi" aria-labelledby="wifi-title" data-ssid="KopiSenjaTeduh" data-pass="senja2026">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 id="wifi-title" data-scribble="Wi-Fi">Free Wi-Fi</h2>
-          <p>Mau kerja atau santai sambil online? Tanya pengunjung di meja ini, tap orangnya atau cangkir kopinya.</p>
-        </div>
-        <div class="card wifi">
-          <div class="wifi-talk">
-            <div class="wifi-chat">
-              <p class="who"><svg class="wifi-sig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="arc a3" d="M2.5 9a14 14 0 0 1 19 0"/><path class="arc a2" d="M6 12.8a9 9 0 0 1 12 0"/><path class="arc a1" d="M9.2 16.4a4.2 4.2 0 0 1 5.6 0"/><circle cx="12" cy="19.6" r="1.2" fill="currentColor" stroke="none"/></svg><span>Rani di meja 4</span></p>
-              <p class="wifi-text" id="wifi-text" aria-hidden="true">Hai! Tap aku atau kopiku, nanti kuberi tahu Wi-Fi-nya.</p>
-              <p class="sr" id="wifi-sr" role="status" aria-live="polite"></p>
-            </div>
-            <div class="wifi-stage" id="wifi-stage">
-              <svg class="wifi-svg" viewBox="0 0 420 240" aria-hidden="true" focusable="false">
-            <rect width="420" height="240" rx="18" fill="#EAF4FE"/>
-            <rect x="236" y="20" width="150" height="92" rx="10" fill="#FFFFFF" stroke="#CFE5F8" stroke-width="3"/>
-            <path d="M311 20v92M236 66h150" stroke="#CFE5F8" stroke-width="3"/>
-            <path d="M262 112v-24M352 112v-20" stroke="#8A6A52" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="262" cy="80" r="13" fill="#6BBF9B"/><circle cx="352" cy="84" r="11" fill="#4DAA86"/>
-            <path d="M70 0v24" stroke="#9CC3E6" stroke-width="2"/><path d="M50 46a20 20 0 0 1 40 0z" fill="#F2B84B"/>
-            <rect y="196" width="420" height="44" fill="#DCEBFA"/>
-            <path d="M60 184v46M360 184v46" stroke="#A9825A" stroke-width="8" stroke-linecap="round"/>
-            <rect x="24" y="170" width="372" height="14" rx="7" fill="#C9A27A"/>
-            <g class="laptop"><rect x="40" y="118" width="70" height="46" rx="5" fill="#0F3B66"/><rect x="45" y="123" width="60" height="36" rx="3" fill="#1E6FB8"/>
-              <g class="lap-sig" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"><path d="M63 138a16 16 0 0 1 24 0"/><path d="M68 144a9 9 0 0 1 14 0"/></g><circle cx="75" cy="150" r="2.4" fill="#fff"/>
-              <rect x="30" y="164" width="90" height="7" rx="3.5" fill="#9AB3CC"/></g>
-            <g class="p-body">
-              <path d="M114 176c0-34 12-54 40-54s40 20 40 54z" fill="#3B9BE8"/>
-              <rect x="147" y="108" width="14" height="16" rx="5" fill="#E0AC86"/>
-              <circle cx="154" cy="92" r="24" fill="#E0AC86"/>
-              <path d="M130 90a24 24 0 0 1 48 0c-7-10-41-10-48 0z" fill="#2B2B2B"/><circle cx="154" cy="62" r="9" fill="#2B2B2B"/>
-              <g class="eyes"><ellipse class="eye" cx="145" cy="94" rx="2.4" ry="3" fill="#1B2433"/><ellipse class="eye" cx="163" cy="94" rx="2.4" ry="3" fill="#1B2433"/></g>
-              <path class="m-closed" d="M147 104q7 5 14 0" stroke="#7A3E2B" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-              <ellipse class="m-open" cx="154" cy="105" rx="4" ry="3.2" fill="#7A3E2B"/>
-              <path d="M124 134q-22 14-12 34" stroke="#3B9BE8" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="112" cy="170" r="6" fill="#E0AC86"/>
-              <g class="p-arm"><path d="M184 134q24 12 12-20" stroke="#3B9BE8" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="196" cy="112" r="6" fill="#E0AC86"/>
-                <path d="M190 96h20l-2.5 17a6 6 0 0 1-6 5h-3a6 6 0 0 1-6-5z" fill="#FFFFFF" stroke="#CFE5F8" stroke-width="1.5"/><rect x="190" y="96" width="20" height="5" rx="2" fill="#8B5A2B"/>
-                <path class="steam s1" d="M196 90q-4-6 0-11" stroke="#9CC3E6" stroke-width="2.2" stroke-linecap="round" fill="none"/><path class="steam s2" d="M204 90q-4-6 0-11" stroke="#9CC3E6" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
-            </g>
-            <g class="t-cup">
-              <ellipse cx="330" cy="171" rx="30" ry="5" fill="#FFFFFF" stroke="#CFE5F8" stroke-width="1.5"/>
-              <path d="M308 132h44l-4 31a8 8 0 0 1-8 7h-20a8 8 0 0 1-8-7z" fill="#FFFFFF" stroke="#CFE5F8" stroke-width="2"/>
-              <path d="M352 140c15 0 15 20-3 22" stroke="#CFE5F8" stroke-width="5" stroke-linecap="round" fill="none"/>
-              <ellipse cx="330" cy="133" rx="22" ry="5" fill="#8B5A2B"/><path d="M324 133q6-4 12 0q-6 3-12 0z" fill="#E8C9A0"/>
-              <path class="steam s1" d="M318 122q-6-9 0-17" stroke="#9CC3E6" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-              <path class="steam s2" d="M330 122q-6-9 0-17" stroke="#9CC3E6" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-              <path class="steam s3" d="M342 122q-6-9 0-17" stroke="#9CC3E6" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-            </g>
-          </svg>
-              <button type="button" class="wifi-hit person" id="wifi-person" aria-label="Tanya Wi-Fi ke pengunjung di meja"></button>
-              <button type="button" class="wifi-hit cup" id="wifi-cup" aria-label="Tap cangkir kopi untuk tanya Wi-Fi"></button>
-              <span class="wifi-hint" id="wifi-hint" aria-hidden="true">Tap aku!</span>
-            </div>
-          </div>
-          <div class="wifi-side">
-            <ul class="wifi-info">
-              <li class="wifi-row"><div><span class="wifi-lbl">Jaringan</span><strong class="wifi-val" id="wifi-ssid">KopiSenjaTeduh</strong></div><button type="button" class="wifi-copy" data-copy="ssid" aria-label="Salin nama jaringan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Salin</span></button></li>
-              <li class="wifi-row"><div><span class="wifi-lbl">Password</span><strong class="wifi-val" id="wifi-pass">senja2026</strong></div><button type="button" class="wifi-copy" data-copy="pass" aria-label="Salin password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Salin</span></button></li>
-            </ul>
-            <p class="wifi-note">Huruf kecil semua. Kalau tidak bisa tersambung, tanya barista di kasir.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- INSTAGRAM -->
     <section id="instagram" aria-labelledby="ig-title">
       <div class="wrap">
@@ -1530,7 +1403,6 @@
 <script src="js/menu.js"></script>
 <script src="js/walkers.js"></script>
 <script src="js/menu-filter.js"></script>
-<script src="js/wifi.js"></script>
 <!-- Vercel Web Analytics: nyalakan Analytics di dashboard project Vercel, lalu hapus tanda komentar pada baris di bawah.
 <script defer src="/_vercel/insights/script.js"></script>
 -->
