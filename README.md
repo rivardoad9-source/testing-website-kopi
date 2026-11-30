@@ -37,8 +37,8 @@ Bawaan sekarang adalah **mode katalog**, dipakai di semua paket Zemiz. Pelanggan
 Event yang dikirim ke Vercel Web Analytics: klik tombol (`wa_hero`, `wa_sticky`, `wa_promo`, `wa_checkout`, `wa_contact_hero`, `wa_contact_location`, `wa_contact_sticky`, `maps`, `instagram`, `tiktok`) dan alur belanja (`view_item`, `add_to_cart`, `open_cart`, `checkout`).
 
 1. Di dashboard project Vercel, buka tab Analytics, klik Enable.
-2. Di `index.html`, baris `<script defer src="/_vercel/insights/script.js">` di bagian bawah harus aktif (tanpa tanda komentar).
-3. Push. Pageview gratis di paket Hobby; custom event (klik per tombol) butuh paket Pro. Skrip ini sekarang sudah aktif di `index.html`.
+2. Di `index.html`, hapus tanda komentar pada baris `<script defer src="/_vercel/insights/script.js">` di bagian bawah. Saat ini baris itu masih dikomentari, jadi analitik belum aktif.
+3. Push. Pageview gratis di paket Hobby; custom event (klik per tombol) butuh paket Pro.
 
 ## Deploy gratis ke Vercel
 
