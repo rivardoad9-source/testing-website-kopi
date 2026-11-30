@@ -116,6 +116,72 @@
   }
   function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
 
+  /* ---------- Skeleton shimmer: tampil sampai gambar selesai dimuat ---------- */
+  function skeleton(box) {
+    var im = box && box.querySelector('img');
+    if (!im) return;
+    if (im.complete && im.naturalWidth) { box.classList.add('img-ready'); return; }
+    box.classList.add('skel');
+    var done = function () { box.classList.remove('skel'); box.classList.add('img-ready'); };
+    im.addEventListener('load', done, { once: true });
+    im.addEventListener('error', function () { box.classList.remove('skel'); }, { once: true });
+  }
+  document.querySelectorAll('.banner, .ig-tiles').forEach(function (b) {
+    b.querySelectorAll('img').forEach(function (im) {
+      var w = document.createElement('span'); w.className = 'img-box';
+      im.parentNode.insertBefore(w, im); w.appendChild(im); skeleton(w);
+    });
+  });
+
+  /* ---------- Toast kecil dengan aksi ---------- */
+  var toastEl = document.createElement('div');
+  toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); toastEl.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toastEl);
+  var toastT;
+  function toast(msg, actionLabel, action) {
+    clearTimeout(toastT);
+    toastEl.innerHTML = '<span class="toast-msg"></span>';
+    toastEl.querySelector('.toast-msg').textContent = msg;
+    if (actionLabel) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'toast-act'; b.textContent = actionLabel;
+      b.onclick = function () { action(); hideToast(); };
+      toastEl.appendChild(b);
+    }
+    toastEl.classList.remove('show'); void toastEl.offsetWidth; toastEl.classList.add('show');
+    toastT = setTimeout(hideToast, 3200);
+  }
+  function hideToast() { toastEl.classList.remove('show'); }
+
+  /* ---------- Salin alamat ---------- */
+  var addr = document.querySelector('.addr');
+  if (addr && navigator.clipboard) {
+    var cp = document.createElement('button');
+    cp.type = 'button'; cp.className = 'copy-btn';
+    cp.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Salin alamat</span>';
+    addr.appendChild(cp);
+    cp.addEventListener('click', function () {
+      var text = addr.querySelector('strong').textContent + ', ' + addr.querySelector('span').textContent;
+      navigator.clipboard.writeText(text).then(function () {
+        cp.classList.add('copied'); cp.querySelector('span').textContent = 'Tersalin';
+        toast('Alamat disalin');
+        setTimeout(function () { cp.classList.remove('copied'); cp.querySelector('span').textContent = 'Salin alamat'; }, 1800);
+      });
+    });
+  }
+
+  /* ---------- Tombol utama sedikit "tertarik" ke kursor (desktop) ---------- */
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.hero .btn, .promo .btn, .pv-add, #c-checkout').forEach(function (b) {
+      b.classList.add('magnet');
+      b.addEventListener('pointermove', function (e) {
+        var r = b.getBoundingClientRect();
+        var x = (e.clientX - r.left - r.width / 2) / r.width, y = (e.clientY - r.top - r.height / 2) / r.height;
+        b.style.setProperty('--mx', (x * 8).toFixed(1) + 'px'); b.style.setProperty('--my', (y * 6).toFixed(1) + 'px');
+      });
+      b.addEventListener('pointerleave', function () { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); });
+    });
+  }
+
   /* ---------- State keranjang ---------- */
   var state = { items: {}, name: '', mode: 'pickup', addr: '', note: '' };
   try { var saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && saved.items) state = Object.assign(state, saved); } catch (e) {}
@@ -126,8 +192,8 @@
     var name = li.dataset.item;
     rows[name] = li;
     var thumb = li.querySelector('.thumb');
-    var img = li.dataset.img;
-    if (thumb) thumb.innerHTML = img ? '<img src="' + img + '" alt="" loading="lazy">' : art(name, false);
+    var img = li.dataset.thumb || li.dataset.img;
+    if (thumb) { thumb.innerHTML = img ? '<img src="' + img + '" alt="" loading="lazy" decoding="async" width="160" height="160">' : art(name, false); skeleton(thumb); }
   });
   Object.keys(state.items).forEach(function (k) { if (!rows[k] || !(state.items[k] > 0)) delete state.items[k]; });
   function price(name) { return parseInt(rows[name].dataset.price, 10); }
@@ -146,13 +212,17 @@
 
   function tick(el) { if (reduce || !el) return; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
 
-  function setQty(name, q, fromEl) {
+  function setQty(name, q, fromEl, opts) {
+    opts = opts || {};
     q = Math.max(0, Math.min(99, q));
     var prev = state.items[name] || 0;
     if (q) state.items[name] = q; else delete state.items[name];
     save();
     if (q > prev) { track('add_to_cart', { item: name }); }
     render();
+    if (q > prev && !opts.silent) {
+      toast((q - prev) + 'x ' + name + ' masuk keranjang', 'Batal', function () { setQty(name, prev, null, { silent: true }); });
+    }
     if (q > prev) {
       tick(rows[name].querySelector('.q-num'));
       if (fromEl) fly(fromEl);
@@ -201,7 +271,8 @@
       var q = state.items[name], el = document.createElement('li');
       el.className = 'c-row';
       el.dataset.name = name;
-      el.innerHTML = '<span class="c-thumb" aria-hidden="true">' + art(name, false) + '</span>' +
+      var photo = rows[name].dataset.thumb || rows[name].dataset.img;
+      el.innerHTML = '<span class="c-thumb" aria-hidden="true">' + (photo ? '<img src="' + photo + '" alt="">' : art(name, false)) + '</span>' +
         '<div class="c-info"><p class="c-name"></p><p class="c-unit"></p></div>' +
         '<div class="qty-ctl on"><button type="button" class="q-btn dec"></button><span class="q-num" aria-hidden="true"></span><button type="button" class="q-btn inc"></button></div>';
       el.querySelector('.c-name').textContent = name;
@@ -265,8 +336,9 @@
     var inCart = state.items[name] || 0;
     pickQty = inCart || 1;
     var vis = itemSheet.querySelector('.pv-visual');
-    vis.innerHTML = li.dataset.img ? '<img src="' + li.dataset.img + '" alt="Foto ' + name + '">' : art(name, true);
-    vis.className = 'pv-visual pv-' + (info.art || 'hot');
+    vis.innerHTML = li.dataset.img ? '<img src="' + li.dataset.img + '" alt="Foto ' + name + '" width="960" height="720" decoding="async">' : art(name, true);
+    vis.className = 'pv-visual pv-' + (info.art || 'hot') + (li.dataset.img ? ' has-photo' : '');
+    skeleton(vis);
     itemSheet.querySelector('.pv-name').textContent = name;
     var badge = li.querySelector('.badge');
     itemSheet.querySelector('.pv-badge').hidden = !badge;

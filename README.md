@@ -19,7 +19,7 @@ Halaman statis (`index.html` + `img/` + `fonts/`), tanpa build step. Isi: hero b
 | Link Maps | `maps/search/?api=1&query=` |
 | Instagram | `kopisenjateduh` |
 | Foto | file di `img/` (latte banner, 3 tile persegi 600x600, format WebP) |
-| Foto per menu | tambahkan `data-img="img/nama.webp"` di `<li class="item">`; foto menggantikan ilustrasi di thumbnail dan panel detail |
+| Foto per menu | `data-img` (detail, 960x720) dan `data-thumb` (160x160) di `<li class="item">`, file di `img/menu/`. Sekarang memakai foto Pexels; ganti dengan foto produk asli kedai |
 | Detail menu | objek `INFO` di `js/menu.js`: deskripsi panjang, label, jenis ilustrasi |
 
 ## Tracking klik
@@ -39,4 +39,4 @@ Event yang dikirim ke Vercel Web Analytics: klik tombol (`wa_hero`, `wa_sticky`,
 
 ## Kredit
 
-Foto: Unsplash via Wikimedia Commons, CC0. Font: Calistoga dan Inter (SIL Open Font License, lisensi di `fonts/`). Smooth scroll: Lenis (MIT, `js/LICENSE-lenis.txt`). Ilustrasi menu dan karakter berjalan dibuat khusus untuk proyek ini.
+Foto produk: Pexels (Pexels License, daftar link di footer situs). Foto suasana: Unsplash via Wikimedia Commons, CC0. Font: Calistoga dan Inter (SIL Open Font License, lisensi di `fonts/`). Smooth scroll: Lenis (MIT, `js/LICENSE-lenis.txt`). Ilustrasi menu dan karakter berjalan dibuat khusus untuk proyek ini.
