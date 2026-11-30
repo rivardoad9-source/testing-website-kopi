@@ -2,7 +2,7 @@
 
 Landing page mobile first untuk kedai fiktif **Kopi Senja Teduh**, dipakai sebagai pengganti Linktree di bio Instagram.
 
-Halaman statis (`index.html` + `img/` + `fonts/`), tanpa build step. Isi: hero biru muda dengan kerumunan berjalan (`js/walkers.js`) dan status buka live, promo dengan hitung mundur, menu 3 kategori dengan panel detail dan keranjang (`js/menu.js`) yang checkout ke WhatsApp, ulasan, jam buka, lokasi, Instagram, dan tombol WhatsApp sticky. Di desktop halaman tergulir biasa: hero penuh, menu dua kolom, ulasan tiga kolom, jam buka dan lokasi berdampingan.
+Halaman statis (`index.html` + `img/` + `fonts/`), tanpa build step. Isi: hero biru muda dengan kerumunan berjalan (`js/walkers.js`) dan status buka live, promo dengan hitung mundur, menu 3 kategori dengan panel detail dan keranjang (`js/menu.js`, nonaktif di mode katalog bawaan) yang checkout ke WhatsApp, ulasan, jam buka, lokasi, Instagram, dan tombol WhatsApp sticky. Di desktop halaman tergulir biasa: hero penuh, menu dua kolom, ulasan tiga kolom, jam buka dan lokasi berdampingan.
 
 ## Ganti konten sebelum dipakai untuk bisnis nyata
 
@@ -24,21 +24,20 @@ Halaman statis (`index.html` + `img/` + `fonts/`), tanpa build step. Isi: hero b
 | Foto per menu | `data-img` (detail, 960x720) dan `data-thumb` (160x160) di `<li class="item">`, file di `img/menu/`. Sekarang memakai foto Pexels; ganti dengan foto produk asli kedai |
 | Detail menu | objek `INFO` di `js/menu.js`: deskripsi panjang, label, jenis ilustrasi |
 
-## Mode katalog (tanpa fitur pesan)
+## Mode katalog dan mode pesan
 
-Untuk kedai yang tidak mau menerima pesanan lewat website, atau yang belum siap dengan WhatsApp. Menu, foto, detail, jam buka, lokasi, galeri, dan Instagram tetap ada. Yang hilang: tombol tambah dan jumlah, keranjang, checkout, dan semua link WhatsApp.
+Bawaan sekarang adalah **mode katalog**, dipakai di semua paket Zemiz. Pelanggan scan QR di meja, melihat menu, foto, dan detail, lalu memesan di kasir. Tidak ada tombol tambah, keranjang, checkout, atau link WhatsApp. Tombol utama menjadi "Petunjuk Arah" (membuka Google Maps), kartu promo menampilkan "Sebutkan promo ini saat memesan di kedai", dan panel detail menu menampilkan "Tersedia di kedai".
 
-1. Lihat contohnya dengan menambahkan `?mode=katalog` di link, misalnya `https://testing-website-kopi.vercel.app/?mode=katalog`.
-2. Jadikan bawaan untuk satu klien dengan mengubah `data-mode="order"` menjadi `data-mode="katalog"` di tag `<html>` pada `index.html`.
-3. Di mode ini tombol utama berubah menjadi "Petunjuk Arah" (membuka Google Maps), kartu promo menampilkan "Sebutkan promo ini saat memesan di kedai", dan panel detail menu menampilkan "Tersedia di kedai".
+1. Mode pesan (keranjang dan checkout WhatsApp) masih ada di kode untuk keperluan internal. Untuk mengaktifkannya, ubah `data-mode="katalog"` menjadi `data-mode="order"` di tag `<html>` pada `index.html`.
+2. Mode pesan tidak dijual di paket mana pun saat ini. Jangan dijanjikan ke klien.
 
 ## Tracking klik
 
 Event yang dikirim ke Vercel Web Analytics: klik tombol (`wa_hero`, `wa_sticky`, `wa_promo`, `wa_checkout`, `maps`, `instagram`) dan alur belanja (`view_item`, `add_to_cart`, `open_cart`, `checkout`).
 
 1. Di dashboard project Vercel, buka tab Analytics, klik Enable.
-2. Di `index.html`, hapus tanda komentar pada baris `<script defer src="/_vercel/insights/script.js">` di bagian bawah.
-3. Push. Pageview gratis di paket Hobby; custom event (klik per tombol) butuh paket Pro.
+2. Di `index.html`, baris `<script defer src="/_vercel/insights/script.js">` di bagian bawah harus aktif (tanpa tanda komentar).
+3. Push. Pageview gratis di paket Hobby; custom event (klik per tombol) butuh paket Pro. Skrip ini sekarang sudah aktif di `index.html`.
 
 ## Deploy gratis ke Vercel
 
