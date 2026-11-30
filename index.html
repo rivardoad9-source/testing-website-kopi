@@ -220,7 +220,9 @@
   .bean::after { content: ""; position: absolute; left: 50%; top: 10%; bottom: 10%; width: 2px; margin-left: -1px; border-radius: 2px; background: #60B0F0; transform: rotate(12deg); }
   @keyframes float { 0% { transform: translateY(0) rotate(0); opacity: 0; } 15% { opacity: .5; } 85% { opacity: .35; } 100% { transform: translateY(-620px) rotate(220deg); opacity: 0; } }
 
-  .chips { position: sticky; top: 4px; z-index: 20; margin: 0 -16px 8px; padding: 10px 16px; background: rgba(238,246,253,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  /* Bar kategori: latar solid selebar kolom. box-shadow melebarkan warna, main memotongnya di tepi kolom. */
+  main { overflow-x: clip; }
+  .chips { position: sticky; top: 0; z-index: 20; margin: 0 -16px 8px; padding: 10px 16px; background: #E6F2FC; box-shadow: 0 0 0 100vmax #E6F2FC, 0 1px 0 100vmax var(--border); clip-path: inset(0 -100vmax -1px); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex: none; transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .25s ease; }
   .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); transform: translateY(-1px); }
@@ -1407,7 +1409,7 @@
     // Fade in saat masuk layar, fade out saat keluar.
     if ('IntersectionObserver' in window) {
       document.documentElement.classList.add('js');
-      var targets = document.querySelectorAll('.promo, .review, .banner, #gallery .sec-head, .sec-head,.chips, .menu-hint, .cat h3, .items li, #hours .card, .map, .addr, #location .btn, #instagram .card, #tiktok .card');
+      var targets = document.querySelectorAll('.promo, .review, .banner, #gallery .sec-head, .sec-head, .menu-hint, .cat h3, .items li, #hours .card, .map, .addr, #location .btn, #instagram .card, #tiktok .card');
       document.querySelectorAll('.items').forEach(function (ul) {
         ul.querySelectorAll('li').forEach(function (li, i) { li.style.setProperty('--d', (i * 0.035) + 's'); });
       });
