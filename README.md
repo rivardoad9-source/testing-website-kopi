@@ -18,6 +18,7 @@ Halaman statis (`index.html` + `img/` + `fonts/`), tanpa build step. Isi: hero b
 | Peta | komentar `Placeholder peta`, ganti SVG dengan iframe embed Google Maps |
 | Link Maps | `maps/search/?api=1&query=` |
 | Instagram | `kopisenjateduh` |
+| TikTok | `tiktok.com/@kopisenjateduh` dan `@kopisenjateduh` di section `<!-- TIKTOK -->`. Hapus section itu bila kedai tidak punya TikTok |
 | Foto | file di `img/` (latte banner, 3 tile persegi 600x600, format WebP) |
 | Galeri suasana | `img/gallery/g1.webp` sampai `g9.webp` (560x700, rasio 4:5) dan teks `alt` di section `<!-- GALERI -->` |
 | Coretan judul | atribut `data-scribble="Kata"` di `<h2>`, atau `<span class="scribble" data-draw>` untuk teks biasa |
@@ -33,7 +34,7 @@ Bawaan sekarang adalah **mode katalog**, dipakai di semua paket Zemiz. Pelanggan
 
 ## Tracking klik
 
-Event yang dikirim ke Vercel Web Analytics: klik tombol (`wa_hero`, `wa_sticky`, `wa_promo`, `wa_checkout`, `maps`, `instagram`) dan alur belanja (`view_item`, `add_to_cart`, `open_cart`, `checkout`).
+Event yang dikirim ke Vercel Web Analytics: klik tombol (`wa_hero`, `wa_sticky`, `wa_promo`, `wa_checkout`, `maps`, `instagram`, `tiktok`) dan alur belanja (`view_item`, `add_to_cart`, `open_cart`, `checkout`).
 
 1. Di dashboard project Vercel, buka tab Analytics, klik Enable.
 2. Di `index.html`, baris `<script defer src="/_vercel/insights/script.js">` di bagian bawah harus aktif (tanpa tanda komentar).

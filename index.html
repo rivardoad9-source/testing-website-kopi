@@ -681,7 +681,7 @@
   .item-name { transition: color .2s ease; }
 
   .card, .review, .promo, .map, .banner { transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; }
-  #hours .card:hover, #instagram .card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(15,59,102,.12); }
+  #hours .card:hover, #instagram .card:hover, #tiktok .card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(15,59,102,.12); }
   .promo:hover { transform: translateY(-3px) rotate(-.4deg); box-shadow: 0 22px 48px rgba(15,59,102,.3); }
   .banner { overflow: hidden; }
   .banner:hover img { transform: scale(1.05); }
@@ -804,12 +804,6 @@
     .banner { aspect-ratio: 21 / 8; }
     .promo { padding: 36px 40px; }
     .promo .btn { max-width: 380px; }
-    main { display: grid; grid-template-columns: 1fr 1fr; }
-    main > section { grid-column: 1 / -1; min-width: 0; }
-    main > #hours { grid-column: 1; }
-    main > #location { grid-column: 2; }
-    #hours .wrap { max-width: 560px; margin: 0 0 0 auto; padding: 0 16px 0 48px; }
-    #location .wrap { max-width: 560px; margin: 0 auto 0 0; padding: 0 48px 0 16px; }
     .sec-head h2 { font-size: 44px; }
     .sec-head p { font-size: 17px; max-width: 62ch; }
     .g-item { width: 250px; height: 312px; }
@@ -1079,6 +1073,22 @@
         </div>
       </div>
     </section>
+
+    <!-- TIKTOK -->
+    <section id="tiktok" aria-labelledby="tt-title">
+      <div class="wrap">
+        <div class="card ig tt">
+          <h2 id="tt-title" class="sr">TikTok</h2>
+          <p class="eyebrow">Watch Us on TikTok</p>
+          <p class="ig-handle">@kopisenjateduh</p>
+          <p style="color:var(--muted);margin-bottom:18px">Video proses seduh, latte art, dan keseruan sore di kedai.</p>
+          <a class="btn btn-ghost btn-block" data-track="tiktok" href="https://www.tiktok.com/@kopisenjateduh" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3v11.5a4.5 4.5 0 1 1-4.5-4.5"/><path d="M15 3c.4 2.6 2.2 4.4 5 4.6"/></svg>
+            Buka TikTok
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -1249,7 +1259,7 @@
     // Fade in saat masuk layar, fade out saat keluar.
     if ('IntersectionObserver' in window) {
       document.documentElement.classList.add('js');
-      var targets = document.querySelectorAll('.promo, .review, .banner, #gallery .sec-head, .sec-head,.chips, .menu-hint, .cat h3, .items li, #hours .card, .map, .addr, #location .btn, #instagram .card');
+      var targets = document.querySelectorAll('.promo, .review, .banner, #gallery .sec-head, .sec-head,.chips, .menu-hint, .cat h3, .items li, #hours .card, .map, .addr, #location .btn, #instagram .card, #tiktok .card');
       document.querySelectorAll('.items').forEach(function (ul) {
         ul.querySelectorAll('li').forEach(function (li, i) { li.style.setProperty('--d', (i * 0.035) + 's'); });
       });
@@ -1258,7 +1268,7 @@
         entries.forEach(function (e) { e.target.classList.toggle('in', e.isIntersecting); });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
       targets.forEach(function (t) { t.classList.add('reveal'); io.observe(t); });
-      document.querySelectorAll('#hours .card, .map, #instagram .card').forEach(function (t) { t.classList.add('zoom'); });
+      document.querySelectorAll('#hours .card, .map, #instagram .card, #tiktok .card').forEach(function (t) { t.classList.add('zoom'); });
     }
 
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
