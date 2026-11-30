@@ -22,7 +22,8 @@
       var el = document.querySelector(id);
       if (!el) return;
       e.preventDefault();
-      lenis.scrollTo(el, { offset: el.classList.contains('cat') ? -76 : 0, duration: 1.1 });
+      // Sisakan ruang untuk navigasi atas yang menempel.
+      lenis.scrollTo(el, { offset: el.classList.contains('cat') ? -76 : (el.tagName === 'SECTION' ? -36 : 0), duration: 1.1 });
       history.replaceState(null, '', id);
     });
   }

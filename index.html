@@ -220,9 +220,18 @@
   .bean::after { content: ""; position: absolute; left: 50%; top: 10%; bottom: 10%; width: 2px; margin-left: -1px; border-radius: 2px; background: #60B0F0; transform: rotate(12deg); }
   @keyframes float { 0% { transform: translateY(0) rotate(0); opacity: 0; } 15% { opacity: .5; } 85% { opacity: .35; } 100% { transform: translateY(-620px) rotate(220deg); opacity: 0; } }
 
-  /* Bar kategori: latar solid selebar kolom. box-shadow melebarkan warna, main memotongnya di tepi kolom. */
+  /* Navigasi antar bagian: menempel di atas, latar solid selebar kolom. box-shadow melebarkan warna, main memotongnya di tepi kolom. */
   main { overflow-x: clip; }
-  .chips { position: sticky; top: 0; z-index: 20; margin: 0 -16px 8px; padding: 10px 16px; background: #E6F2FC; box-shadow: 0 0 0 100vmax #E6F2FC, 0 1px 0 100vmax var(--border); clip-path: inset(0 -100vmax -1px); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .sitenav { position: sticky; top: 0; z-index: 25; display: flex; gap: 4px; padding: 10px 12px; overflow-x: auto; scrollbar-width: none; background: #E6F2FC; box-shadow: 0 0 0 100vmax #E6F2FC, 0 1px 0 100vmax var(--border); clip-path: inset(0 -100vmax -1px); }
+  .sitenav::-webkit-scrollbar { display: none; }
+  .navlink { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; color: var(--primary-dark); font-weight: 600; font-size: 14px; text-decoration: none; transition: background-color .2s ease, color .2s ease; }
+  .navlink:first-child { margin-left: auto; }
+  .navlink:last-child { margin-right: auto; }
+  .navlink:hover { background: #fff; }
+  .navlink[aria-current="true"] { background: var(--primary); color: #fff; }
+  section[id] { scroll-margin-top: 36px; }
+  /* Filter kategori menu: tetap di dalam bagian Menu, tidak menempel. */
+  .chips { margin: 0 -16px 8px; padding: 4px 16px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex: none; transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .25s ease; }
   .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); transform: translateY(-1px); }
@@ -970,6 +979,16 @@
   </header>
 
   <main>
+    <nav class="sitenav" aria-label="Navigasi halaman">
+      <a class="navlink" href="#promo" aria-current="true">Promo</a>
+      <a class="navlink" href="#menu">Menu</a>
+      <a class="navlink" href="#reviews">Ulasan</a>
+      <a class="navlink" href="#gallery">Galeri</a>
+      <a class="navlink" href="#hours">Jam Buka</a>
+      <a class="navlink" href="#location">Lokasi</a>
+      <a class="navlink" href="#order">Pesan Online</a>
+      <a class="navlink" href="#instagram">Sosial Media</a>
+    </nav>
     <!-- PROMO: ganti isi, harga, dan jadwal sesuai promo asli. Jadwal dibaca script lewat data-days dan data-start/data-end (jam). -->
     <section id="promo" aria-labelledby="promo-title">
       <div class="wrap">
@@ -1470,6 +1489,7 @@
 <script src="js/walkers.js"></script>
 <script src="js/menu-filter.js"></script>
 <script src="js/menu-deck.js"></script>
+<script src="js/section-nav.js"></script>
 <!-- Vercel Web Analytics: nyalakan Analytics di dashboard project Vercel, lalu hapus tanda komentar pada baris di bawah.
 <script defer src="/_vercel/insights/script.js"></script>
 -->
