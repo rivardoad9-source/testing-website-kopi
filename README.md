@@ -2,7 +2,7 @@
 
 Landing page mobile first untuk kedai fiktif **Kopi Senja Teduh**, dipakai sebagai pengganti Linktree di bio Instagram.
 
-Halaman statis (`index.html` + `img/` + `fonts/`), tanpa build step. Isi: hero foto dengan status buka live, promo dengan hitung mundur, menu 3 kategori yang tiap itemnya bisa ditap untuk pesan via WhatsApp, ulasan, jam buka, lokasi, Instagram, dan tombol WhatsApp sticky. Layout desktop split: hero di kiri, konten di kanan.
+Halaman statis (`index.html` + `img/` + `fonts/`), tanpa build step. Isi: hero biru muda dengan kerumunan berjalan (`js/walkers.js`) dan status buka live, promo dengan hitung mundur, menu 3 kategori dengan panel detail dan keranjang (`js/menu.js`) yang checkout ke WhatsApp, ulasan, jam buka, lokasi, Instagram, dan tombol WhatsApp sticky. Layout desktop split: hero di kiri, konten di kanan.
 
 ## Ganti konten sebelum dipakai untuk bisnis nyata
 
@@ -18,7 +18,9 @@ Halaman statis (`index.html` + `img/` + `fonts/`), tanpa build step. Isi: hero f
 | Peta | komentar `Placeholder peta`, ganti SVG dengan iframe embed Google Maps |
 | Link Maps | `maps/search/?api=1&query=` |
 | Instagram | `kopisenjateduh` |
-| Foto | file di `img/` (hero portrait, latte banner, 3 tile persegi 600x600, format WebP) |
+| Foto | file di `img/` (latte banner, 3 tile persegi 600x600, format WebP) |
+| Foto per menu | tambahkan `data-img="img/nama.webp"` di `<li class="item">`; foto menggantikan ilustrasi di thumbnail dan panel detail |
+| Detail menu | objek `INFO` di `js/menu.js`: deskripsi panjang, label, jenis ilustrasi |
 
 ## Tracking klik
 
@@ -37,4 +39,4 @@ Setiap tombol penting punya `data-track`: `wa_hero`, `wa_sticky`, `wa_item`, `wa
 
 ## Kredit
 
-Foto: Unsplash via Wikimedia Commons, CC0. Font: Calistoga dan Inter (SIL Open Font License, lisensi di `fonts/`).
+Foto: Unsplash via Wikimedia Commons, CC0. Font: Calistoga dan Inter (SIL Open Font License, lisensi di `fonts/`). Smooth scroll: Lenis (MIT, `js/LICENSE-lenis.txt`). Ilustrasi menu dan karakter berjalan dibuat khusus untuk proyek ini.
