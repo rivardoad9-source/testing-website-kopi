@@ -1,7 +1,12 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-mode="order">
 <head>
 <meta charset="utf-8">
+<script>
+  /* Mode tampilan. order: ada keranjang dan pesan lewat WhatsApp (bawaan). katalog: menu dan info saja, tanpa fitur pesan.
+     Ganti bawaan lewat atribut data-mode di tag html, atau lihat contohnya dengan menambahkan ?mode=katalog di link. */
+  (function () { try { var m = new URLSearchParams(location.search).get('mode') || document.documentElement.getAttribute('data-mode'); if (m === 'katalog') document.documentElement.classList.add('mode-katalog'); } catch (e) {} })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kopi Senja Teduh</title>
 <meta name="description" content="Kopi Senja Teduh: slow coffee untuk sore yang pelan. Lihat menu, jam buka, lokasi, dan pesan lewat WhatsApp.">
@@ -840,6 +845,13 @@
   .g-track { padding: 0 16px; }
   .g-item img { -webkit-user-drag: none; user-select: none; }
   @media (min-width: 1024px) { .g-nav { position: absolute; right: 48px; bottom: 6px; margin: 0; } .g-track { padding: 0 48px; } }
+
+  /* ===== Mode katalog: menu dan info saja, tanpa fitur pesan ===== */
+  .pv-katalog-note { display: none; margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: #EEF6FD; border: 1px solid #CFE5F8; color: #0F3B66; font-weight: 600; font-size: 14px; }
+  .mode-katalog .pv-katalog-note { display: block; }
+  .mode-katalog .qty-ctl, .mode-katalog .cartbar, .mode-katalog #cart-sheet, .mode-katalog .pv-actions { display: none !important; }
+  .mode-katalog .item .side { justify-content: center; }
+  .promo-note { position: relative; z-index: 1; margin: 0; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); color: #FFFFFF; font-weight: 600; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -1097,6 +1109,7 @@
         <p class="pv-price"></p>
         <p class="pv-long"></p>
         <ul class="pv-tags" aria-label="Info menu"></ul>
+        <p class="pv-katalog-note">Tersedia di kedai. Pesan langsung ke kasir.</p>
         <div class="pv-actions">
           <div class="qty-ctl on big" role="group" aria-label="Jumlah">
             <button type="button" class="q-btn pv-dec" aria-label="Kurangi jumlah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>

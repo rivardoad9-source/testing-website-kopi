@@ -24,6 +24,14 @@ Halaman statis (`index.html` + `img/` + `fonts/`), tanpa build step. Isi: hero b
 | Foto per menu | `data-img` (detail, 960x720) dan `data-thumb` (160x160) di `<li class="item">`, file di `img/menu/`. Sekarang memakai foto Pexels; ganti dengan foto produk asli kedai |
 | Detail menu | objek `INFO` di `js/menu.js`: deskripsi panjang, label, jenis ilustrasi |
 
+## Mode katalog (tanpa fitur pesan)
+
+Untuk kedai yang tidak mau menerima pesanan lewat website, atau yang belum siap dengan WhatsApp. Menu, foto, detail, jam buka, lokasi, galeri, dan Instagram tetap ada. Yang hilang: tombol tambah dan jumlah, keranjang, checkout, dan semua link WhatsApp.
+
+1. Lihat contohnya dengan menambahkan `?mode=katalog` di link, misalnya `https://testing-website-kopi.vercel.app/?mode=katalog`.
+2. Jadikan bawaan untuk satu klien dengan mengubah `data-mode="order"` menjadi `data-mode="katalog"` di tag `<html>` pada `index.html`.
+3. Di mode ini tombol utama berubah menjadi "Petunjuk Arah" (membuka Google Maps), kartu promo menampilkan "Sebutkan promo ini saat memesan di kedai", dan panel detail menu menampilkan "Tersedia di kedai".
+
 ## Tracking klik
 
 Event yang dikirim ke Vercel Web Analytics: klik tombol (`wa_hero`, `wa_sticky`, `wa_promo`, `wa_checkout`, `maps`, `instagram`) dan alur belanja (`view_item`, `add_to_cart`, `open_cart`, `checkout`).

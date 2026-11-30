@@ -5,6 +5,7 @@
   var STORE = 'kst-cart-v1';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
+  var katalog = root.classList.contains('mode-katalog');
   function track(name, data) { try { window.va && window.va('event', { name: name, data: data || {} }); } catch (e) {} }
   function rp(n) { return 'Rp ' + Number(n).toLocaleString('id-ID'); }
 
@@ -184,8 +185,29 @@
 
   /* ---------- State keranjang ---------- */
   var state = { items: {}, name: '', mode: 'pickup', addr: '', note: '' };
-  try { var saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && saved.items) state = Object.assign(state, saved); } catch (e) {}
-  function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+  try { if (!katalog) { var saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && saved.items) state = Object.assign(state, saved); } } catch (e) {}
+  function save() { if (katalog) return; try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+
+  /* ---------- Mode katalog: ganti ajakan pesan jadi petunjuk arah ---------- */
+  if (katalog) (function () {
+    var mapsEl = document.querySelector('#location [data-track="maps"]');
+    var mapsHref = mapsEl ? mapsEl.href : '#location';
+    var PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+    function toMaps(a, label, ev) {
+      if (!a) return;
+      a.removeAttribute('data-wa'); a.setAttribute('data-track', ev);
+      a.href = mapsHref; a.target = '_blank'; a.rel = 'noopener';
+      a.classList.remove('btn-wa'); a.classList.add('btn-solid');
+      a.innerHTML = PIN + label;
+    }
+    toMaps(document.querySelector('[data-wa="hero"]'), 'Petunjuk Arah', 'maps_hero');
+    toMaps(document.querySelector('[data-wa="sticky"]'), 'Petunjuk Arah ke Kedai', 'maps_sticky');
+    var promoBtn = document.querySelector('[data-wa="promo"]');
+    if (promoBtn) { var pn = document.createElement('p'); pn.className = 'promo-note'; pn.textContent = 'Sebutkan promo ini saat memesan di kedai.'; promoBtn.replaceWith(pn); }
+    var hint = document.querySelector('.menu-hint');
+    if (hint) { var ad = hint.querySelector('.add'); if (ad) ad.remove(); hint.textContent = 'Tap menu untuk melihat foto dan deskripsinya.'; }
+    var sk = document.querySelector('.sticky'); if (sk) sk.setAttribute('aria-label', 'Petunjuk arah');
+  })();
 
   var rows = {};
   document.querySelectorAll('.item[data-item]').forEach(function (li) {
