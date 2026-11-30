@@ -7,7 +7,9 @@
   var items = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]')).filter(function (a) {
     var section = document.querySelector(a.getAttribute('href'));
     if (!section) { a.hidden = true; return false; }
-    a._section = section;
+    // data-from: tombol sudah menyala sejak bagian ini, misalnya Lokasi sejak Jam Buka.
+    var from = a.getAttribute('data-from');
+    a._section = (from && document.querySelector(from)) || section;
     return true;
   });
   if (!items.length) return;
