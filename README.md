@@ -2,7 +2,7 @@
 
 Landing page mobile first untuk kedai fiktif **Kopi Senja Teduh**, dipakai sebagai pengganti Linktree di bio Instagram.
 
-Halaman statis (`index.html` + `img/` + `fonts/`), tanpa build step. Isi: hero biru muda dengan kerumunan berjalan (`js/walkers.js`) dan status buka live, promo dengan hitung mundur, menu 3 kategori dengan panel detail dan keranjang (`js/menu.js`, nonaktif di mode katalog bawaan) yang checkout ke WhatsApp, ulasan, jam buka, lokasi, Instagram, dan tombol WhatsApp sticky. Di desktop halaman tergulir biasa: hero penuh, menu dua kolom, ulasan tiga kolom, jam buka dan lokasi berdampingan.
+Halaman statis (`index.html` + `img/` + `fonts/`), tanpa build step. Isi: hero biru muda dengan kerumunan berjalan dan deretan pohon di horizon (`js/walkers.js`) dan status buka live, promo dengan hitung mundur, menu 3 kategori dengan panel detail dan keranjang (`js/menu.js`, nonaktif di mode katalog bawaan) yang checkout ke WhatsApp, ulasan, jam buka, lokasi, Instagram, dan tombol WhatsApp sticky. Di desktop halaman tergulir biasa: hero penuh, menu dua kolom, ulasan tiga kolom, jam buka dan lokasi berdampingan.
 
 ## Ganti konten sebelum dipakai untuk bisnis nyata
 

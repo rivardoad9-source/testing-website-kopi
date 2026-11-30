@@ -53,8 +53,55 @@
     return { svg: svg, ratio: w / 40 };
   }
 
+
+  /* ---------- Pohon di garis horizon: bulat (trembesi), cemara, dan kelapa ---------- */
+  var PAL = [['#4DAA86', '#2F8A69', '#8FD3B5'], ['#6BBF9B', '#3F9A78', '#A5E0C6'], ['#3E9B87', '#25795F', '#7FCBB5'], ['#5FA8D9', '#3B83B8', '#A3D0F0']];
+  var TRUNK = '#8A6A52';
+  function tree(kind, pal) {
+    var c1 = pal[0], c2 = pal[1], c3 = pal[2], inner;
+    if (kind === 'round') {
+      inner = '<rect x="27" y="58" width="6" height="42" rx="2" fill="' + TRUNK + '"/>' +
+        '<circle cx="30" cy="36" r="25" fill="' + c1 + '"/><circle cx="16" cy="48" r="14" fill="' + c2 + '"/><circle cx="45" cy="47" r="15" fill="' + c2 + '"/>' +
+        '<circle cx="30" cy="50" r="15" fill="' + c1 + '"/><circle cx="23" cy="28" r="10" fill="' + c3 + '" opacity=".55"/>';
+    } else if (kind === 'pine') {
+      inner = '<rect x="28" y="84" width="4" height="16" fill="' + TRUNK + '"/>' +
+        '<path d="M30 40L54 88H6z" fill="' + c2 + '"/><path d="M30 22L50 62H10z" fill="' + c1 + '"/><path d="M30 4L45 36H15z" fill="' + c3 + '"/>';
+    } else {
+      var leaf = function (d, col) { return '<path d="' + d + '" stroke="' + col + '" stroke-width="4.2" stroke-linecap="round" fill="none"/>'; };
+      inner = '<path d="M29 100C32 82 27 62 34 40" stroke="' + TRUNK + '" stroke-width="4.5" stroke-linecap="round" fill="none"/>' +
+        leaf('M34 40C22 28 10 31 3 42', c2) + leaf('M34 40C46 28 57 32 59 44', c2) + leaf('M34 40C26 24 18 20 10 22', c1) +
+        leaf('M34 40C44 24 52 20 58 24', c1) + leaf('M34 40C34 28 34 18 31 8', c3) +
+        '<circle cx="33" cy="42" r="2.6" fill="#7A5A44"/><circle cx="37" cy="44" r="2.4" fill="#7A5A44"/>';
+    }
+    return '<svg viewBox="0 0 60 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' + inner + '</svg>';
+  }
+  var trees = [];
+  function buildTrees() {
+    band.querySelectorAll('.tree').forEach(function (n) { n.remove(); });
+    trees = [];
+    var horizon = H * HORIZON, perRow = Math.max(6, Math.round(W / 80));
+    [{ row: 0, hs: 0.62, op: 0.6, par: 6, z: 2, blur: 0.6 }, { row: 1, hs: 0.95, op: 0.95, par: 14, z: 4, blur: 0 }].forEach(function (r) {
+      for (var i = 0; i < perRow; i++) {
+        var kind = pick(['round', 'round', 'pine', 'palm', 'round', 'pine']);
+        var h = Math.min(120, horizon * r.hs * (0.78 + Math.random() * 0.22));
+        var w = h * 0.6, el = document.createElement('div');
+        el.className = 'tree';
+        el.style.width = w.toFixed(1) + 'px'; el.style.height = h.toFixed(1) + 'px';
+        el.style.zIndex = String(r.z); el.style.opacity = r.op;
+        if (r.blur) el.style.filter = 'blur(' + r.blur + 'px)';
+        el.innerHTML = tree(kind, pick(PAL));
+        var svg = el.firstChild;
+        svg.style.setProperty('--sw', (5 + Math.random() * 4).toFixed(1) + 's');
+        svg.style.setProperty('--sd', (-Math.random() * 6).toFixed(1) + 's');
+        band.appendChild(el);
+        var x = (i + 0.1 + Math.random() * 0.8) / perRow * (W + 40) - 30 + (r.row ? 18 : -14);
+        trees.push({ el: el, x: x, y: horizon + (r.row ? 4 : -3) - h, par: r.par });
+      }
+    });
+  }
+
   var KINDS = ['cup', 'cup', 'cup', 'bag', 'tote', 'phone', 'plain', 'dog'];
-  var walkers = [], W = 0, H = 0, mx = 0, smx = 0, running = false, last = performance.now(), raf = 0;
+  var HORIZON = 0.30, walkers = [], W = 0, H = 0, mx = 0, smx = 0, running = false, last = performance.now(), raf = 0;
 
   function place(wk, initial) {
     wk.t = Math.random();                         // 0 = jauh, 1 = dekat
@@ -67,7 +114,7 @@
     var h = size * (H / 230 > 1 ? 1 : Math.max(0.72, H / 230));
     wk.el.style.width = (h / 84 * 40 * p.ratio).toFixed(1) + 'px';
     wk.el.style.height = h.toFixed(1) + 'px';
-    wk.el.style.top = (12 + wk.t * 66) + '%';
+    wk.el.style.top = (HORIZON * 100 + 2 + wk.t * 52) + '%';
     wk.el.style.zIndex = String(10 + Math.round(wk.t * 90));
     wk.el.style.filter = wk.t < 0.25 ? 'blur(' + ((0.25 - wk.t) * 3).toFixed(2) + 'px)' : '';
     wk.el.style.opacity = (0.55 + wk.t * 0.45).toFixed(2);
@@ -80,6 +127,7 @@
     measure();
     band.querySelectorAll('.walker').forEach(function (n) { n.remove(); });
     walkers = [];
+    buildTrees();
     var n = Math.max(14, Math.min(34, Math.round(W / 22)));
     for (var i = 0; i < n; i++) {
       var el = document.createElement('div');
@@ -92,6 +140,7 @@
     draw();
   }
   function draw() {
+    trees.forEach(function (t) { t.el.style.transform = 'translate3d(' + (t.x - smx * t.par).toFixed(1) + 'px,' + t.y.toFixed(1) + 'px,0)'; });
     walkers.forEach(function (wk) {
       var px = wk.x / 100 * W - smx * wk.t * 26;
       wk.el.style.transform = 'translate3d(' + px.toFixed(1) + 'px,-100%,0)';

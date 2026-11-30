@@ -594,13 +594,17 @@
   .k3 { width: 150px; top: 6%; left: -40%; animation-duration: 120s; animation-delay: -80s; opacity: .8; }
   @keyframes drift { to { transform: translateX(170vw); } }
 
-  .walkers { position: relative; z-index: 1; flex: 1 0 auto; height: 250px; min-height: 250px; overflow: hidden; }
-  .ground { position: absolute; left: 0; right: 0; top: 10%; bottom: 0;
+  .walkers { position: relative; z-index: 1; flex: 1 0 auto; height: 290px; min-height: 290px; overflow: hidden; }
+  .ground { position: absolute; left: 0; right: 0; top: 30%; bottom: 0;
     background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.55) 30%, rgba(214,234,251,.9) 100%); }
   .ground::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(30,111,184,.35), transparent); }
   .ground::after { content: ""; position: absolute; inset: 0;
     background-image: repeating-linear-gradient(90deg, rgba(30,111,184,.07) 0 1px, transparent 1px 64px);
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 60%); mask-image: linear-gradient(180deg, transparent, #000 60%); }
+  .tree { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+  .tree svg { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 100%; animation: sway var(--sw, 6s) ease-in-out infinite alternate; animation-delay: var(--sd, 0s); }
+  @keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+  .walkers.paused .tree svg { animation-play-state: paused; }
   .walker { position: absolute; left: 0; will-change: transform; }
   .wk-in { width: 100%; height: 100%; }
   .walker svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -636,7 +640,7 @@
     .k1 { width: 180px; } .k3 { width: 220px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .cloud, .sun-glow, .walker * { animation: none !important; }
+    .cloud, .sun-glow, .walker *, .tree svg { animation: none !important; }
   }
   [hidden] { display: none !important; }
   .c-thumb img { width: 100%; height: 100%; object-fit: cover; }
